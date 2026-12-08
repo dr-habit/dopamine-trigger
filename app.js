@@ -139,7 +139,8 @@ function mkPlan(p){p=p||{};return{goal:p.goal||'other',goalText:p.goalText||'',t
 function newHabit(plan){return{id:uid(),plan:mkPlan(plan),start:ymd(today()),records:{},sessions:[],causes:[],archived:false,monthHint:false}}
 function fix(s){
   s.v=4;s.habits=(s.habits||[]).map(h=>({id:h.id||uid(),plan:mkPlan(h.plan),start:h.start||ymd(today()),records:h.records||{},sessions:h.sessions||[],causes:h.causes||[],archived:!!h.archived,monthHint:!!h.monthHint}));
-  s.prefs={nick:'あなた',pub:false,declPub:false,decl:'',theme:'auto',sound:false,cheerRecv:true,cheerNotify:true,...(s.prefs||{})};
+  s.prefs={nick:'あなた',pub:false,declPub:false,decl:'',theme:'dark',sound:false,cheerRecv:true,cheerNotify:true,...(s.prefs||{})};
+  if(s.prefs.themeV!==2){if(s.prefs.theme==='auto')s.prefs.theme='dark';s.prefs.themeV=2}  // 既定をダークに変更（12/8）
   s.cheers=s.cheers||{};s.timer=s.timer||null;
   if(!s.habits[s.cur]||s.habits[s.cur].archived)s.cur=Math.max(0,s.habits.findIndex(h=>!h.archived));
   return s}
@@ -156,7 +157,7 @@ function writeLocal(){if(!KEY)return false;try{localStorage.setItem(KEY,JSON.str
 function saveMeta(){try{MKEY&&localStorage.setItem(MKEY,JSON.stringify(META))}catch(e){}}
 // 保存：端末にすぐ書き、少し待ってからサーバーへ送る（電波がなくても記録は消えない）
 function save(){if(demo)return true;const ok=writeLocal();editSeq++;META.dirty=true;saveMeta();schedulePush();return ok}
-function applyTheme(){const t=S&&S.prefs.theme;if(t&&t!=='auto')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
+function applyTheme(){const t=S?S.prefs.theme:'dark';if(t&&t!=='auto')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
 
 function demoState(){
   const t=today(),start=add(t,-47),rec={},off=new Set([3,8,9,10,17,25,26,27,33,38,44]),ses=[];
