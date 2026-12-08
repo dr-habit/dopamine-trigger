@@ -673,7 +673,6 @@ function rPlan(){
       <div class="sw"><span>タップ時の音と振動</span><button class="offon" id="snd" role="switch" aria-checked="${S.prefs.sound}">${S.prefs.sound?'ON':'OFF'}</button></div>
       <p class="xs soft">振動は対応する端末だけです（iPhoneのホーム画面版では動かない場合があります）。毎日の通知は、今後の更新で追加します（ロック画面には習慣の内容を出しません）。</p>
       <details class="acc" style="padding:14px;background:transparent"><summary><b class="sm">ホーム画面に追加する方法</b>${ic('down')}</summary><div class="body">${homeGuide()}</div></details></div>
-    <div class="card"><div class="en">BONUS</div><b>30分 習慣設計相談（先着5名）</b><p class="sm soft">このプランを見ながら、5秒タスクとごほうびの設計を30分で一緒に整理します。申し込み方法はnote本文の特典欄をご覧ください。</p></div>
     <div class="card"><div class="en">ABOUT THIS APP</div><p class="sm soft">${MED}</p><p class="xs soft">監修：Dr.ハビット（精神科専門医）</p></div>
     <div class="card" id="account"><b>アカウントとデータ</b><p class="xs soft">記録はアカウントに保存されます。機種変更しても、同じメールアドレスでログインすれば引き継げます。電波がないときは端末に保存し、つながったときに送ります。</p>
       <p class="xs soft" id="syncst">${syncText()}</p>
