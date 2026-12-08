@@ -7,7 +7,7 @@
 - サーバー：Supabase（ログイン・記録の保存・仲間の活動・ランキング）
 - ライブラリ：`vendor/supabase-2.119.2.js`（supabase-js を同梱。CDN に頼らない）
 - データベース設定：`supabase/schema.sql`
-- 公開先：Vercel（このリポジトリをそのまま公開。設定は `vercel.json`）
+- 公開先：Netlify（このリポジトリをそのまま公開。ビルド不要。ヘッダー設定は `_headers`）
 
 ## 仕組み
 
