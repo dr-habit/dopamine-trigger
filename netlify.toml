@@ -1,0 +1,4 @@
+# Netlify の設定：ビルドなしで、このフォルダをそのまま公開する
+[build]
+  publish = "."
+  command = ""
