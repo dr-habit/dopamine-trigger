@@ -1,7 +1,9 @@
+# CSP: インラインのスクリプトを禁止（安全のため。Netlifyの宣伝バッジもこれで出なくなる）
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+  Content-Security-Policy: script-src 'self'; object-src 'none'; base-uri 'self'
 
 /sw.js
   Cache-Control: no-cache
