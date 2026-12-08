@@ -669,7 +669,7 @@ function rPlan(){
     <div class="seg" role="tablist"><button role="tab" data-ptab="design" aria-selected="${planTab==='design'}">習慣の設計</button><button role="tab" data-ptab="guide" aria-selected="${planTab==='guide'}">進め方のガイド</button></div>
     ${planTab==='design'?design:guide}
     <div class="card" id="settings"><div class="en">SETTINGS</div><b style="font-size:18px">設定</b>
-      <div class="stack" style="gap:8px"><span class="sm soft">テーマ</span><div class="seg"><button data-theme="auto" aria-selected="${S.prefs.theme==='auto'}">端末に合わせる</button><button data-theme="dark" aria-selected="${S.prefs.theme==='dark'}">ダーク</button><button data-theme="light" aria-selected="${S.prefs.theme==='light'}">ライト</button></div></div>
+      <div class="stack" style="gap:8px"><span class="sm soft">テーマ</span><div class="seg"><button data-thm="auto" aria-selected="${S.prefs.theme==='auto'}">端末に合わせる</button><button data-thm="dark" aria-selected="${S.prefs.theme==='dark'}">ダーク</button><button data-thm="light" aria-selected="${S.prefs.theme==='light'}">ライト</button></div></div>
       <div class="sw"><span>タップ時の音と振動</span><button class="offon" id="snd" role="switch" aria-checked="${S.prefs.sound}">${S.prefs.sound?'ON':'OFF'}</button></div>
       <p class="xs soft">振動は対応する端末だけです（iPhoneのホーム画面版では動かない場合があります）。毎日の通知は、今後の更新で追加します（ロック画面には習慣の内容を出しません）。</p>
       <details class="acc" style="padding:14px;background:transparent"><summary><b class="sm">ホーム画面に追加する方法</b>${ic('down')}</summary><div class="body">${homeGuide()}</div></details></div>
@@ -700,7 +700,7 @@ $('#v-plan').addEventListener('click',e=>{
   if(x=q('[data-arch]')){const cur=S.habits[S.cur];S.habits[+x.dataset.arch].archived=true;if(cur.archived)S.cur=S.habits.findIndex(y=>!y.archived);save();toast('アーカイブしました。記録は残っています');rPlan();return}
   if(x=q('[data-unarch]')){if(active().length>=3){toast('習慣は3つまでです');return}S.habits[+x.dataset.unarch].archived=false;save();rPlan();return}
   if(x=q('[data-del]')){const i=+x.dataset.del;if(x.dataset.sure){const cur=S.habits[S.cur];S.habits.splice(i,1);S.cur=Math.max(0,S.habits.indexOf(cur));if(S.habits[S.cur].archived)S.cur=S.habits.findIndex(y=>!y.archived);confirmKey=null;save();toast('削除しました');rPlan()}else{confirmKey='del'+i;rPlan()}return}
-  if(x=q('[data-theme]')){S.prefs.theme=x.dataset.theme;save();applyTheme();rPlan();return}
+  if(x=q("button[data-thm]")){S.prefs.theme=x.dataset.thm;save();applyTheme();rPlan();return}
   if(q('#snd')){S.prefs.sound=!S.prefs.sound;save();if(S.prefs.sound)chime();rPlan();return}
   if(x=q('[data-rs]')){const a=x.dataset.rs;
     if(a==='demo'){demo=false;S=load();applyTheme();show(S?'today':'welcome');return}
