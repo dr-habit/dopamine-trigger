@@ -316,7 +316,9 @@ function rToday(opt){opt=opt||{};setTimeout(fitTask,0);(document.fonts&&document
     <div class="${sq}" ${dl(500)}>${multi?miniCals(cm,opt.fresh&&calOff===0):`<div class="card">${progressCard(h,cm,opt.fresh&&calOff===0)}</div>`}</div>
     <div class="${sq}" ${dl(750)}><p>5秒だけでも、今日は達成です。ここで終わっても大丈夫。</p><p class="soft">${firstMonth(h)?'最初の1か月は、無理のない範囲で。':'余裕があるときだけ。'}</p></div>
     ${monthHint(h)}
-    <div class="${sq}" ${dl(750)}><div class="trow" role="group" aria-label="タイマー（任意）">${[5,15,25].map(m=>`<button data-tm="${m}">${m} MIN</button>`).join('')}<button data-custom aria-pressed="${customOpen}">CUSTOM</button></div>
+    <div class="card tcard ${sq}" ${dl(750)}><div class="row" style="gap:12px;align-items:center"><span class="ticon" aria-hidden="true">${ic('clock')}</span><div><div class="en">FOCUS TIMER</div><b>もう少し続けるなら、タイマーで</b></div></div>
+      <p class="xs soft">時間を選ぶと、すぐにカウントが始まります（任意）。</p>
+      <div class="trow" role="group" aria-label="タイマー（任意）">${[5,15,25].map(m=>`<button data-tm="${m}" aria-label="${m}分のタイマーを始める"><span class="tn">${m}</span><span class="tu">分</span><span class="tp" aria-hidden="true">▶ スタート</span></button>`).join('')}<button data-custom aria-pressed="${customOpen}" aria-label="分数を自分で決める"><span class="tn" style="font-size:20px">${ic('pen')}</span><span class="tu">自由に</span><span class="tp" aria-hidden="true">分数を入力</span></button></div>
       ${customOpen?`<div class="row" style="margin-top:10px"><input class="inp" id="cm-in" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="1〜120" aria-label="分数（1〜120の整数）" style="flex:1"><span class="soft">分</span><button class="btn sm" id="cm-go">はじめる</button></div>${customErr?`<p class="err" style="margin-top:6px">${customErr}</p>`:''}`:''}
       ${todaySec(h)?`<p class="xs soft" style="margin-top:8px">今日の行動時間 ${jdurT(todaySec(h))}</p>`:''}</div>
     <div class="foot"><button data-memo aria-expanded="${memoOpen}">メモ（任意）${ic('down')}</button><button id="undo" style="justify-self:center">今日の記録を取り消す</button><button class="ul" data-go="share">シェア</button></div>
