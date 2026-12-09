@@ -205,6 +205,8 @@ function chipsHTML(attr,always){const k=ymd(today());const hs=active();if(hs.len
   return `<div class="chips" role="group" aria-label="習慣">${hs.map(h=>{const i=S.habits.indexOf(h);return `<button class="chip" data-${attr}="${i}" aria-pressed="${i===S.cur}">${hIcon(h)}${esc(h.plan.goalText)}${h.records[k]?'<span class="ck" aria-label="達成済み">✓</span>':''}</button>`}).join('')}</div>`}
 
 /* ---------- Welcome・初期設定 ---------- */
+// iPhone/iPadのブラウザで開いているとき（ホーム画面のアプリとはログインが別になる）
+function needHome(){return isIOS&&!standalone}
 function rWelcome(){
   $('#v-welcome').innerHTML=`<div class="top">${brand()}</div>
     ${logo('',false).replace('<svg class=""','<svg style="width:180px;height:180px;margin:24px auto 6px;display:block"')}
@@ -213,8 +215,11 @@ function rWelcome(){
     <div class="flowcard"><div><b>5秒タスク</b><span>小さく始める</span></div><i>→</i><div><b>すぐごほうび</b><span>達成を楽しむ</span></div><i>→</i><div><b>繰り返す</b><span>習慣を育てる</span></div></div>
     <p class="soft center">始めることを、習慣に。</p>
     <div class="stack" style="margin-top:auto;gap:14px">
-      <button class="btn" data-go="login">はじめる <span aria-hidden="true">→</span></button>
-      <p class="xs soft center" style="margin-top:-4px">すでに使っている方も、こちらからログインできます。</p>
+      ${needHome()?`<div class="card" style="gap:10px"><div class="en">FIRST STEP</div><b>先にホーム画面に追加してください</b>
+        <p class="xs soft">iPhoneでは、Safariとホーム画面のアプリでログインが別々になります。ホーム画面のTRIGGERからログインすれば、1回で済みます。</p>
+        <ol class="pl sm" style="margin:0"><li>Safariの ${ic('share')} 共有ボタンを押す（「…」の中にある場合もあります）</li><li>「ホーム画面に追加」→「追加」を押す</li><li>ホーム画面の <b>TRIGGER</b> を開いて「はじめる」</li></ol></div>
+      <button class="btn ghost sm" data-go="login">Safariのままはじめる</button>`:`<button class="btn" data-go="login">はじめる <span aria-hidden="true">→</span></button>
+      <p class="xs soft center" style="margin-top:-4px">すでに使っている方も、こちらからログインできます。</p>`}
       <div><div class="en">ABOUT THIS APP</div><p class="sm soft" style="margin-top:4px">${MED}</p></div>
     </div>`}
 const STEPS=['goal','first','reward','done'];
@@ -629,7 +634,7 @@ const CARDS=[
 function homeGuide(){return `<div class="hscreen" aria-label="ホーム画面での表示イメージ"><span class="ai">${ic('cal')}</span><span class="ai">${ic('music')}</span><span class="ai">${ic('clock')}</span>
     <span class="main">${logo('',true)}TRIGGER</span></div>
   <ul class="pl sm"><li>iPhone：Safariで開き、共有ボタン →「ホーム画面に追加」</li><li>Android：Chromeで開き、右上のメニュー →「ホーム画面に追加」</li></ul>
-  <p class="xs soft">ホーム画面には「TRIGGER」という名前で表示されます。アイコンから開いて、TAPを押すだけで記録できます。※この試作版はプレビュー表示のため、ホーム画面への追加は本番版から使えます。</p>`}
+  <p class="xs soft">ホーム画面には「TRIGGER」という名前で表示されます。アイコンから開いて、TAPを押すだけで記録できます。</p>`}
 function rPlan(){
   const h=H(),p=h.plan,hs=active(),arch=S.habits.filter(x=>x.archived);
   const fl=[[p.trigger||'きっかけ',!p.trigger],[p.task,0],['記録\n1 TAP',0],[p.reward||'ごほうび',!p.reward]];
@@ -720,7 +725,7 @@ function makeIcon(){try{const c=document.createElement('canvas');c.width=c.heigh
 /* ---------- ログイン（メールに届く6桁コード＋招待コード） ---------- */
 let lg={step:'email',email:'',invite:'',err:'',busy:false,sentAt:0};
 const hasData=()=>!!(S&&S.habits&&S.habits.length);
-const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function rLogin(){const v=$('#v-login'),back=`<button class="sqbtn" data-lg="back" aria-label="戻る">${ic('back')}</button>`;let h='';
   const err=lg.err?`<p class="err" role="alert">${esc(lg.err)}</p>`:'';
   if(lg.step==='email')h=`<div class="ttl"><div class="en">SIGN IN</div><h1>メールアドレスで<br>はじめる</h1></div>
