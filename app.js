@@ -291,6 +291,11 @@ function saveDraft(){if(obMode==='new')try{localStorage.setItem(DRAFT,JSON.strin
 function startOb(mode){obMode=mode;obStep=0;draft=mkPlan();
   if(mode==='new'){try{const d=JSON.parse(localStorage.getItem(DRAFT));if(d&&d.draft){draft=mkPlan(d.draft);obStep=Math.min(d.step||0,2)}}catch(e){}}
   show('ob')}
+let exMore=false;
+function exMoreHTML(G){const others=GOALS.filter(g=>g.id!==G.id&&g.id!=='other'&&g.ex.length);
+  const open=exMore||G.id==='other'||others.some(g=>g.ex.includes(draft.task));
+  const body=others.map(g=>`<div class="exg"><div class="exl">${ic(GIC[g.id])}<span>${g.label}</span></div><div class="opts">${g.ex.map(a=>`<button class="opt" data-task="${esc(a)}" aria-pressed="${draft.task===a}">${esc(a)}</button>`).join('')}</div></div>`).join('');
+  return G.id==='other'?`<div class="exmore">${body}</div>`:`<button class="linkbtn" data-exmore aria-expanded="${open}">${open?'ほかの習慣の例を閉じる':'ほかの習慣の例も見る'}</button>${open?`<div class="exmore">${body}</div>`:''}`}
 function stepOk(st){return st==='goal'?!!draft.goalText.trim():st==='first'?!!draft.task.trim():true}
 function rOb(){
   const st=STEPS[obStep],G=GOALS.find(g=>g.id===draft.goal)||GOALS[5];let h='',nl='次へ <span aria-hidden="true">→</span>',note='';
@@ -301,7 +306,8 @@ function rOb(){
     ${draft.goal==='other'?`<input class="inp" type="text" data-in="goalText" maxlength="20" value="${esc(GOALS.some(g=>g.label===draft.goalText)?'':draft.goalText)}" placeholder="例：英語の勉強" aria-label="育てたい習慣（自由入力）">`:''}`;
   if(st==='first')h=`<div class="ttl"><div class="en">YOUR FIRST MOVE</div><h1>最初の一歩を、小さく。</h1></div><p class="soft">${esc(draft.goalText||'習慣')}を始めるための、5秒でできる行動を選びましょう。下の例から選ぶか、自分で書いてもかまいません。</p>
     <div class="card"><b>5秒タスク</b><input class="inp" type="text" data-in="task" maxlength="30" value="${esc(draft.task)}" placeholder="自分で書く（例：〇〇を1回）" aria-label="5秒タスク">
-      ${G.ex.length?`<div class="opts">${G.ex.map(a=>`<button class="opt" data-task="${esc(a)}" aria-pressed="${draft.task===a}">${esc(a)}</button>`).join('')}</div>`:''}</div>
+      ${G.ex.length?`<div class="opts">${G.ex.map(a=>`<button class="opt" data-task="${esc(a)}" aria-pressed="${draft.task===a}">${esc(a)}</button>`).join('')}</div>`:''}
+      ${exMoreHTML(G)}</div>
     <details class="acc" ${draft.trigger?'open':''}><summary><span><b style="display:block;font-size:16px">行動のきっかけ（任意）</b><span class="sm soft">いつ、何のあとに始める？</span></span>${ic('down')}</summary>
       <div class="body"><input class="inp" type="text" data-in="trigger" maxlength="30" value="${esc(draft.trigger)}" placeholder="例：コーヒーを淹れたら" aria-label="行動のきっかけ">
       <div class="opts">${TRIG.map(a=>`<button class="opt" data-trig="${esc(a)}" aria-pressed="${draft.trigger===a}">${esc(a)}</button>`).join('')}</div></div></details>`;
@@ -323,7 +329,8 @@ function rOb(){
   saveDraft();
 }
 $('#v-ob').addEventListener('click',e=>{
-  const g=e.target.closest('[data-goal]');if(g){const x=GOALS.find(y=>y.id===g.dataset.goal);draft.goal=x.id;draft.goalText=x.id==='other'?'':x.label;draft.task='';rOb();if(x.id==='other'){const i=$('#v-ob [data-in="goalText"]');i&&i.focus()}return}
+  const g=e.target.closest('[data-goal]');if(g){const x=GOALS.find(y=>y.id===g.dataset.goal);draft.goal=x.id;draft.goalText=x.id==='other'?'':x.label;draft.task='';exMore=false;rOb();if(x.id==='other'){const i=$('#v-ob [data-in="goalText"]');i&&i.focus()}return}
+  if(e.target.closest('[data-exmore]')){exMore=!exMore;rOb();return}
   const t=e.target.closest('[data-task]');if(t){draft.task=t.dataset.task;rOb();return}
   const tr=e.target.closest('[data-trig]');if(tr){draft.trigger=draft.trigger===tr.dataset.trig?'':tr.dataset.trig;rOb();return}
   const rw=e.target.closest('[data-rw]');if(rw){draft.reward=rw.dataset.rw;rOb();return}

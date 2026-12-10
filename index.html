@@ -96,6 +96,9 @@ textarea.inp{font-weight:500;resize:vertical;line-height:1.7}
 @keyframes spin{to{transform:rotate(360deg)}}
 .syncbar{font-size:12px;color:var(--soft);text-align:center}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--acc);font-weight:800;font-size:14px;cursor:pointer;align-self:flex-start}
+.exmore{display:flex;flex-direction:column;gap:14px;padding-top:6px;border-top:1px solid var(--line)}
+.exl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--soft);margin-bottom:8px}.exl svg{width:16px;height:16px}
 .opt{background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:800;color:var(--soft)}
 .opt[aria-pressed="true"]{border-color:var(--acc);background:var(--sel);color:var(--acc)}
 details.acc{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:18px}
@@ -327,6 +330,6 @@ body.timing nav.tabs,body.notabs nav.tabs{display:none}
 <nav class="tabs" id="tabs" hidden><div class="in"></div></nav>
 
 <script src="vendor/supabase-2.119.2.js"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
