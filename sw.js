@@ -1,5 +1,5 @@
 // オフラインでも開けるようにする。アプリ本体は「ネット優先・だめなら保存分」、その他のファイルは「保存分を使いつつ裏で更新」。
-const CACHE = 'trigger-v13';
+const CACHE = 'trigger-v15';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'vendor/supabase-2.119.2.js', 'app.js?v=13', 'icons/afterglow-180.png', 'icons/afterglow-192.png', 'icons/afterglow-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
