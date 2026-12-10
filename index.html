@@ -147,8 +147,10 @@ ul.pl,ol.pl{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6
 .blocks{display:flex;flex-wrap:wrap;gap:5px 4px}
 .blocks i{width:calc((100% - 19*4px)/20);height:9px;border-radius:3px;background:var(--acc)}
 .blocks i.ten{height:20px}
+.word{display:flex;flex-direction:column;gap:6px}
 .word .by{font-size:13.5px;color:var(--soft)}
-.word p:last-child{font-size:14.5px}
+.word .txt{font-size:14.5px}
+.word textarea.inp{resize:vertical;min-height:84px;line-height:1.6}
 
 /* after tap */
 .done-hd .ring-wrap{width:100%}
@@ -330,6 +332,6 @@ body.timing nav.tabs,body.notabs nav.tabs{display:none}
 <nav class="tabs" id="tabs" hidden><div class="in"></div></nav>
 
 <script src="vendor/supabase-2.119.2.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

@@ -93,27 +93,108 @@ const CAUSES=[
  ['ハードルが高かった','5秒タスクを、もう少し小さくしてみましょう。プランからいつでも変えられます。'],
  ['その他','理由は何でも大丈夫です。今日は5秒から。']
 ];
+// Dr.ハビットのひとこと：使い始めた日を1日目として順に表示。101日目以降は31日目から繰り返す
 const DAILY=[
- '今日も、たった5秒から。5秒で終えても達成です。',
- '量は増やさなくて大丈夫。始めることを、習慣に。',
- '疲れている日ほど、5秒タスクだけ。小さくするのは手抜きではなく設計です。',
+ 'ようこそ。今日は、5秒タスクをして、TAPを1回押すだけで十分です。',
+ '2日目。昨日と同じ5秒で大丈夫。増やさなくていいんです。',
+ 'やる気がなくても、5秒なら始められます。始めることを、習慣に。',
+ '押したあとの小さな「よし」も、立派なごほうびです。',
  'ごほうびを使うなら、行動の直後に。順番を変えるだけで十分です。',
+ '疲れている日ほど、5秒タスクだけ。小さくするのは手抜きではなく設計です。',
+ '1週間、おつかれさまです。できた日を数えてみてください。',
  '私も最初は腹筋1回からでした。1回で終わる日も、たくさんありました。',
  'やると決めたら、考える前に5秒だけ動いてみましょう。',
  'やる気は、やり始めたあとに出てくることがあります。',
  '5秒で終えた日も、長く続けた日も、同じ達成です。',
- '空いた日があっても、また始めればいい。戻ってこられることが大切です。',
- '考えすぎて止まったら、最初の5秒だけ決めて動きましょう。',
- '完璧な30日より、何度でも戻ってこられる30日を。',
+ '忘れてしまうなら、毎日必ずする行動のすぐあとに重ねてみましょう。',
  '始める場所に道具を置いておくと、明日の自分が少し楽になります。',
- '続くかどうかは、意志の強さより仕組みで決まることが多いです。',
- '人と比べたくなったら、自分のカレンダーを眺めてみてください。',
- 'できた日を数えましょう。できなかった日は数えなくていい。',
+ '2週間。空いた日があっても、ここに戻ってきたことが大切です。',
  'うまくいかない日は、5秒タスクがまだ大きすぎるサインかもしれません。',
  '気分が乗らない日は、5秒だけやって、あとは休んでください。',
- '最初の1か月は、無理のない範囲で。量より、始めることを。',
+ '続くかどうかは、意志の強さより仕組みで決まることが多いです。',
+ 'できた日を数えましょう。できなかった日は数えなくていい。',
+ '習慣沼から抜け出せなかったのは、あなたのせいではなく、やり方が合わなかっただけです。',
+ '「5秒だけ」と決めると、始めるハードルがぐっと下がります。',
+ '3週間。同じ時間、同じ場所で続けると、体が先に思い出しやすくなります。',
+ '人と比べたくなったら、自分のカレンダーを眺めてみてください。',
  '寝る前にスマホを遠ざけるだけで、明日の朝が少し変わります。',
- '記録がうれしいなら、それも立派なごほうびです。'
+ '記録がうれしいなら、それも立派なごほうびです。',
+ '5秒のあとに続けたくなったら続けてOK。やめたくなったら、そこで終わりでOK。',
+ '考えすぎて止まったら、最初の5秒だけ決めて動きましょう。',
+ '完璧な30日より、何度でも戻ってこられる30日を。',
+ '空いた日のあとは、5秒タスクだけで再開できます。',
+ '最初の1か月は、無理のない範囲で。量より、始めることを。',
+ '30日目。ここまで付き合ってくれて、ありがとうございます。明日も5秒から。',
+ '2か月目へ。5秒タスクは、そのままで大丈夫です。',
+ '物足りなくなったら、5秒のあとにもう少し。増やすのは気が向いた日だけで。',
+ 'ごほうびに慣れてきたら、別の小さな楽しみに替えてみましょう。',
+ '「できた」と押す瞬間を、少しだけ味わってみてください。',
+ '調子のいい日に頑張りすぎると、次の日が重くなりがちです。今日も5秒から。',
+ '予定が崩れた日は、5秒タスクだけ守れたら十分です。',
+ '始めにくいときは、その前の準備を5秒タスクにしてみましょう。',
+ '誰かの記録に応援を送ることも、自分が続ける力になります。',
+ '習慣は、気合いより「きっかけ」で動きます。いつ、何のあとにやるか決めていますか？',
+ '休むのも計画のうち。休んだ翌日は、5秒から戻りましょう。',
+ 'できない日が続くのは、怠けではなく、ほかのことが大変なサインかもしれません。',
+ '5秒の行動と、すぐのごほうび。この繰り返しがドーパミントリガー法の土台です。',
+ '「今日はやめておこう」と思ったら、5秒だけやってから決めてみましょう。',
+ '道具の置き場所を変えるだけで、始めやすさは変わります。',
+ 'スマホを開く前に、5秒タスク。順番を入れ替えるだけでも試す価値があります。',
+ 'ふりかえりは短くていい。うまくいったことを1つだけ思い出しましょう。',
+ '習慣が崩れたときのために、最低ラインは5秒タスクにしておきましょう。',
+ '迷ったら、いちばん小さいほうを選んでください。',
+ '落ち込みが2週間以上続くときは、ひとりで抱えずに医療機関に相談してください。',
+ '50日目。ここまで続けてきた自分に、小さなごほうびを。',
+ 'ごほうびは大きくなくていい。すぐもらえて、毎日続けられるものを。',
+ 'いつもの時間にできなくても大丈夫。その日できるタイミングで5秒を。',
+ '疲れが抜けない日は、睡眠を優先してください。習慣は逃げません。',
+ '新しい習慣を足したくなったら、今の習慣が5秒で回っているか確かめてから。',
+ '「完璧にやる」より「やめない」。続く人によくある考え方です。',
+ 'カレンダーの空白は、失敗ではなく休符です。',
+ '今日できたことを、1つ思い出してみてください。それで十分です。',
+ 'やる気が高い日も低い日も、5秒タスクは同じ。だから続けられます。',
+ '道具が見えないと、行動は始まりにくいもの。目に入る場所に置いてみましょう。',
+ '60日目。始めた頃の自分に、今の様子を教えてあげたいですね。',
+ '誰かと比べるより、先月の自分と比べてみましょう。',
+ '「やらなきゃ」より「5秒だけやってみる」。言い方を変えるだけで軽くなります。',
+ 'タイマーを使うと、終わりが見えて始めやすくなります。',
+ '調子が悪い日は、5秒タスクをさらに小さくしてかまいません。',
+ '週末は生活のリズムが変わりがち。週末用のきっかけを決めておくのも一つの方法です。',
+ '誰かの「できた」を見ると、始めやすくなることがあります。TEAMをのぞいてみてください。',
+ 'うまくいった日の条件をメモしておくと、次にまねしやすくなります。',
+ '生活が変われば、習慣も揺れて当たり前。揺れたら、5秒に戻るだけです。',
+ '季節が変わると習慣も揺れます。朝が寒い日は、きっかけを少し後ろにずらしても大丈夫。',
+ '70日目。小さな積み重ねが、ちゃんとここにあります。',
+ '「今日はダメだった」と思った日も、このアプリを開いたこと自体が一歩です。',
+ '始められない日は、5秒タスクを声に出して言ってみましょう。',
+ '習慣が増えても、1つ1つは5秒から。',
+ 'できた日の自分を、少しだけほめてください。',
+ '止まったら、きっかけ・置き場所・ごほうびのどれか1つを見直してみましょう。',
+ '長く続けるコツは、がんばりすぎないこと。今日も5秒で十分です。',
+ '予定外の日こそ、5秒タスクが味方になります。',
+ '習慣づくりに「遅い」はありません。何度でも始め直せます。',
+ '自分に厳しくなりそうなときは、友だちにかける言葉を自分にもかけてみましょう。',
+ '80日目。ここまでの記録を、LOGで眺めてみてください。',
+ 'やる前の「面倒くさい」は、始めて5秒で小さくなることが多いです。',
+ '1つの習慣が回り始めたら、次の習慣も同じ5秒から。',
+ '寝る前の数分をスマホ以外に使うと、翌朝が少し軽くなるかもしれません。',
+ '記録は、あなたが続けてきた証拠です。',
+ '気持ちが沈む日は、5秒タスクより休むことを優先してください。',
+ '完璧な日はなくていい。5秒の日がたくさんあれば十分です。',
+ 'ごほうびを忘れていたら、今日は1つ用意してみましょう。',
+ '疲れを感じたら、5秒タスクを見直す合図。もっと小さくして大丈夫です。',
+ '誰かに「続けてるよ」と話してみると、続ける力になることがあります。',
+ '90日目。5秒の習慣が、生活の一部に近づいています。',
+ 'この先も、やることは同じ。5秒から始めるだけです。',
+ '長く休んだあとも、5秒タスクで戻ってこられます。',
+ '行動は、小さく分けるほど始めやすくなります。',
+ '今日の5秒は、明日の自分への小さな贈り物です。',
+ 'できた日も、できなかった日も、あなたの習慣づくりの一部です。',
+ '「続けている自分」は、もうここにいます。',
+ '始める場所、始める時間、始める合図。どれか1つが決まっていれば十分です。',
+ 'ここまで来たあなたなら、つまずいても戻ってこられます。',
+ '明日で100日目。数字よりも、続けてきた日々そのものを大切に。',
+ '100日目。ここまで一緒に歩いてくれて、ありがとうございます。明日からも、たった5秒から。'
 ];
 const WEEKHINT=[
  ['ごほうび','記録だけでは物足りないと感じたら、普段の楽しみを1つ加えてみましょう。'],
@@ -359,7 +440,18 @@ function fitTask(){const el=document.querySelector('#ring .core .task');if(!el)r
   while(el.scrollWidth>avail&&fs>min){fs=Math.max(min,Math.floor(fs-1));el.style.fontSize=fs+'px'}
   if(el.scrollWidth>avail){el.style.whiteSpace='normal';el.style.fontSize='18px';el.style.textWrap='balance'}}
 window.addEventListener('resize',()=>fitTask());
-function rToday(opt){opt=opt||{};setTimeout(fitTask,0);(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitTask);
+let AN={day:'',body:'',busy:false,loaded:false,loading:false},anEdit=false,anErr='';
+function dailyWord(){const n=dayNo();return DAILY[n<=DAILY.length?n-1:30+((n-1-30)%(DAILY.length-30))]}
+function wordHTML(){const own=AN.day===ymd(today())&&AN.body,isA=PRO&&PRO.is_author;
+  if(isA&&anEdit)return `<div class="word"><p class="by">今日のひとことを書く（Dr.ハビット）</p>
+    <textarea class="inp" id="an-in" maxlength="120" rows="3" aria-label="今日のひとこと" placeholder="${esc(dailyWord())}">${esc(own||'')}</textarea>
+    ${anErr?`<p class="err">${anErr}</p>`:''}<p class="sm soft">今日（日本時間）だけ、全員の画面がこの文言になります。空欄で保存すると自動の文言に戻ります。</p>
+    <div class="row"><button class="btn ghost sm" data-an="cancel" style="flex:1">やめる</button><button class="btn sm" data-an="save" style="flex:1" ${AN.busy?'disabled':''}>保存</button></div></div>`;
+  return `<div class="word"><p class="by">Dr.ハビットのひとこと</p><p class="txt">${esc(own||dailyWord())}</p>${isA?`<button class="link" data-an="edit" style="align-self:flex-start">${own?'今日のひとことを書き換える':'今日のひとことを書く'}</button>`:''}</div>`}
+async function loadAuthorNote(){if(!sb||!USER)return;const d=ymd(today());if((AN.day===d&&AN.loaded)||AN.loading)return;AN.loading=true;
+  const {data,error}=await sb.rpc('get_author_note');AN.loading=false;if(error)return;AN={day:d,body:data||'',busy:false,loaded:true,loading:false};
+  if(curView==='today'&&!$('#v-today').hidden)rToday()}
+function rToday(opt){opt=opt||{};loadAuthorNote();setTimeout(fitTask,0);(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitTask);
   const h=H(),p=h.plan,t=today(),k=ymd(t),rec=h.records[k],v=$('#v-today');
   const demoBar=demo?`<div class="card tight between"><span class="sm soft">見本のデータを表示中</span><button class="link" data-go="leave-demo">自分の習慣をつくる →</button></div>`:'';
   if(!rec){
@@ -372,7 +464,7 @@ function rToday(opt){opt=opt||{};setTimeout(fitTask,0);(document.fonts&&document
         <span class="core">${p.trigger?`<span class="when">${esc(p.trigger)}</span>`:''}<span class="task">${esc(p.task)}</span><span class="tap">TAP</span><span class="sub">できたらタップ</span>${ckSVG}</span></button></div>
       <p class="center soft">今日も、たった5秒から。</p>
       ${statsCard([h])}
-      <div class="word"><p class="by">Dr.ハビットのひとこと</p><p>${DAILY[(dayNo()-1)%DAILY.length]}</p></div>`;
+      ${wordHTML()}`;
     return}
   // 達成後
   const f=opt.fresh&&!reduceMotion(),hasR=!!p.reward,d0=hasR?0:-200,dl=ms=>f?`style="animation-delay:${Math.max(0,ms+d0)}ms"`:'',sq=f?'seq':'';
@@ -454,6 +546,13 @@ function tap(){
 $('#v-today').addEventListener('click',e=>{
   const h=H(),k=ymd(today()),rec=h.records[k];
   if(e.target.closest('#ring')&&!rec){tap();return}
+  const an=e.target.closest('[data-an]');if(an){const a=an.dataset.an;
+    if(a==='edit'){anEdit=true;anErr='';rToday();const i=$('#an-in');i&&i.focus();return}
+    if(a==='cancel'){anEdit=false;rToday();return}
+    if(a==='save'&&!AN.busy){const body=($('#an-in').value||'').trim();AN.busy=true;
+      sb.rpc('set_author_note',{p_body:body}).then(({error})=>{AN.busy=false;
+        if(error){anErr='保存できませんでした。通信を確認してください';rToday();return}
+        AN={day:ymd(today()),body,busy:false,loaded:true};anEdit=false;anErr='';toast(body?'今日のひとことを保存しました':'自動の文言に戻しました');rToday()});return}}
   const hb=e.target.closest('[data-hab]');if(hb){S.cur=+hb.dataset.hab;causeSel=null;save();rToday();return}
   const cz=e.target.closest('[data-cause]');if(cz){causeSel=cz.dataset.cause;h.causes.push({d:k,c:causeSel});save();rToday();return}
   if(e.target.closest('[data-rskip]')){restartSkip[k+h.id]=1;rToday();return}
@@ -869,7 +968,7 @@ async function afterLogin(user){
   const ok=await pull();
   if(!hasData()){if(!ok&&!$('#v-loading').hidden)toast('通信できませんでした。記録はこの端末に保存し、つながったときに送ります');startOb('new');return}
   if(!$('#v-loading').hidden)show('today')}
-async function loadProfile(){if(!sb||!USER)return;const {data}=await sb.from('profiles').select('nickname,is_public,decl,decl_public,cheer_recv,is_author').eq('id',USER).maybeSingle();if(data){PRO=data;if(!$('#v-all').hidden)rAll(true)}}
+async function loadProfile(){if(!sb||!USER)return;const {data}=await sb.from('profiles').select('nickname,is_public,decl,decl_public,cheer_recv,is_author').eq('id',USER).maybeSingle();if(data){PRO=data;if(!$('#v-all').hidden)rAll(true);if(data.is_author&&curView==='today')rToday()}}
 const strip=s=>({...s,timer:null,cheers:{}});
 function merge(server,local){const out=fix(JSON.parse(JSON.stringify(local)));
   (server.habits||[]).forEach(ha=>{const hb=out.habits.find(h=>h.id===ha.id);
@@ -912,9 +1011,9 @@ function updSync(){const el=$('#syncst');if(el)el.textContent=syncText()}
 function timerClear(){if(S)S.timer=null;closeFocus()}
 function clearLocal(){try{KEY&&localStorage.removeItem(KEY);MKEY&&localStorage.removeItem(MKEY);localStorage.removeItem(DRAFT)}catch(e){}}
 async function logout(){if(META.dirty){await push();if(META.dirty&&!confirmKey){confirmKey='logout';toast('送信できていない記録があります。もう一度押すとログアウトします（未送信分は消えます）');return}}
-  confirmKey=null;await sb.auth.signOut().catch(()=>{});timerClear();clearLocal();S=null;USER=null;KEY=null;MKEY=null;PRO=null;COM.feed=null;COM.rank={};applyTheme();show('welcome')}
+  confirmKey=null;await sb.auth.signOut().catch(()=>{});timerClear();clearLocal();S=null;USER=null;KEY=null;MKEY=null;PRO=null;AN={day:'',body:'',busy:false,loaded:false,loading:false};anEdit=false;COM.feed=null;COM.rank={};applyTheme();show('welcome')}
 async function deleteAccount(){const {error}=await sb.rpc('delete_me');if(error){toast('退会できませんでした。通信状態を確認してください');return}
-  await sb.auth.signOut().catch(()=>{});timerClear();clearLocal();S=null;USER=null;KEY=null;MKEY=null;PRO=null;confirmKey=null;applyTheme();show('welcome');toast('退会しました。ご利用ありがとうございました')}
+  await sb.auth.signOut().catch(()=>{});timerClear();clearLocal();S=null;USER=null;KEY=null;MKEY=null;PRO=null;AN={day:'',body:'',busy:false,loaded:false,loading:false};anEdit=false;confirmKey=null;applyTheme();show('welcome');toast('退会しました。ご利用ありがとうございました')}
 window.addEventListener('online',()=>{updSync();if(META.dirty)push()});
 window.addEventListener('offline',updSync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&USER&&Date.now()-lastPull>30000)pull()});
