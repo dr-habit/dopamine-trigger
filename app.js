@@ -55,11 +55,18 @@ function arcs(R,scale,litN){let h='';const C=2*Math.PI*R,dash=59*R/57;
   for(let i=0;i<5;i++){const o=(.45+i*.1375).toFixed(3);
     h+=`<circle class="arc ${i<litN?'on':''}" style="--o:${o}" cx="90" cy="90" r="${R}" fill="none" stroke-width="${((4+i*2.3)*scale).toFixed(2)}" stroke-linecap="round" stroke-dasharray="${dash.toFixed(2)} ${(C-dash).toFixed(2)}" transform="rotate(${i*72-86} 90 90)"/>`}
   return h}
-function logo(cls,bg){return `<svg class="${cls||''}" viewBox="0 0 180 180" aria-hidden="true">${bg?'<rect width="180" height="180" rx="39" fill="#101C30"/>':''}
-  ${[0,1,2,3,4].map(i=>`<circle cx="90" cy="90" r="57" fill="none" stroke="${bg?'#63C9FA':'var(--acc)'}" stroke-width="${(4+i*2.3).toFixed(1)}" stroke-linecap="round" stroke-dasharray="59 299.14" transform="rotate(${i*72-86} 90 90)" opacity="${(.45+i*.1375).toFixed(3)}"/>`).join('')}
-  <circle cx="90" cy="90" r="17" fill="${bg?'#A5E6FF':'var(--glow)'}" opacity=".12"/><circle cx="90" cy="90" r="8" fill="${bg?'#A5E6FF':'var(--glow)'}"/></svg>`}
+/* ---------- AFTERGLOW（ロゴ・ホーム画面アイコン） ---------- */
+// 左下の波紋＝トリガー、5つの四角＝5秒の行動の繰り返し、大きさと明るさ＝習慣の成長、右上の光＝ごほうびの余韻
+const AG_SQ=[[32,119,14,.45],[55,99,16,.5875],[78,79,18,.725],[101,59,20,.8625],[124,39,22,1]];
+let agN=0;
+function logo(cls,bg){const id='ag'+(agN++),a=bg?'#63C9FA':'var(--acc)',l=bg?'#A5E6FF':'var(--glow)';
+  return `<svg class="${cls||''}" viewBox="0 0 180 180" aria-hidden="true"><defs><radialGradient id="${id}"><stop offset="0%" style="stop-color:${l};stop-opacity:.85"/><stop offset="35%" style="stop-color:${a};stop-opacity:.38"/><stop offset="70%" style="stop-color:${a};stop-opacity:.10"/><stop offset="100%" style="stop-color:${a};stop-opacity:0"/></radialGradient></defs>
+  ${bg?'<rect width="180" height="180" rx="39" fill="#101C30"/>':''}
+  <g style="fill:${a}">${AG_SQ.map(([x,y,w,o])=>`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="4" opacity="${o}"/>`).join('')}</g>
+  <circle cx="39" cy="126" r="16" style="stroke:${l}" stroke-width="1.5" fill="none" opacity="0.6"/><circle cx="39" cy="126" r="23" style="stroke:${l}" stroke-width="1.5" fill="none" opacity="0.2"/>
+  <circle cx="137" cy="25" r="20" fill="url(#${id})"/><circle cx="137" cy="25" r="3.5" style="fill:${bg?'#E4F7FF':'var(--glow)'}"/></svg>`}
 const ckSVG='<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const brand=()=>`<div class="brand">${logo()}DOPAMINE TRIGGER</div>`;
+const brand=()=>`<div class="brand">${logo("",true)}DOPAMINE TRIGGER</div>`;
 
 /* ---------- 文言・選択肢 ---------- */
 const MED='本アプリは、日常生活における習慣づくりを支援するものです。医療行為や精神疾患の診断・治療を目的としたものではありません。気分の落ち込みや意欲の低下が続き、日常生活に支障がある場合は、医療機関への相談をご検討ください。';
@@ -505,11 +512,14 @@ $('#v-share').addEventListener('input',e=>{if(e.target.id==='sh-text')shareText=
 function drawShare(){const img=$('#share-img');if(!img)return;
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
     const D=shareData()[shareT],sq=shareSize==='sq',W=sq?1080:1200,Hh=sq?1080:675,c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');
-    const P=shareTheme==='night'?{bg:'#101C30',bg2:'#1C3150',ink:'#F4F7FC',acc:'#63C9FA',soft:'#9CAFC6',dot:'#A5E6FF'}:{bg:'#EFF4F9',bg2:'#FFFFFF',ink:'#101C30',acc:'#027BB5',soft:'#586E85',dot:'#027BB5'};
+    const P=shareTheme==='night'?{bg:'#101C30',bg2:'#1C3150',ink:'#F4F7FC',acc:'#63C9FA',soft:'#9CAFC6',dot:'#A5E6FF',glow:'#A5E6FF',spark:'#E4F7FF'}:{bg:'#EFF4F9',bg2:'#FFFFFF',ink:'#101C30',acc:'#027BB5',soft:'#586E85',dot:'#027BB5',glow:'#4FB3E6',spark:'#027BB5'};
     const gr=g.createRadialGradient(W/2,Hh*.3,10,W/2,Hh*.3,W*.8);gr.addColorStop(0,P.bg2);gr.addColorStop(1,P.bg);g.fillStyle=gr;g.fillRect(0,0,W,Hh);
     const ls=v=>{if('letterSpacing' in g)g.letterSpacing=v};
-    const pulse=(cx,cy,R)=>{for(let i=0;i<5;i++){g.save();g.translate(cx,cy);g.rotate((i*72-86)*Math.PI/180);g.strokeStyle=P.acc;g.globalAlpha=.45+i*.1375;g.lineWidth=(4+i*2.3)*R/57;g.lineCap='round';g.beginPath();g.arc(0,0,R,0,59/57);g.stroke();g.restore()}
-      g.globalAlpha=.12;g.fillStyle=P.acc;g.beginPath();g.arc(cx,cy,17*R/57,0,7);g.fill();g.globalAlpha=1;g.fillStyle=P.dot;g.beginPath();g.arc(cx,cy,8*R/57,0,7);g.fill()};
+    const pulse=(cx,cy,R)=>{const k=R*2.3/180;g.save();g.translate(cx-90*k,cy-90*k);g.scale(k,k);
+      AG_SQ.forEach(([x,y,w,o])=>{g.globalAlpha=o;g.fillStyle=P.acc;g.beginPath();g.roundRect?g.roundRect(x,y,w,w,4):g.rect(x,y,w,w);g.fill()});
+      g.strokeStyle=P.dot;g.lineWidth=1.5;[[16,.6],[23,.2]].forEach(([r,o])=>{g.globalAlpha=o;g.beginPath();g.arc(39,126,r,0,7);g.stroke()});
+      const rg=g.createRadialGradient(137,25,0,137,25,20);rg.addColorStop(0,P.glow+'D9');rg.addColorStop(.35,P.acc+'61');rg.addColorStop(.7,P.acc+'1A');rg.addColorStop(1,P.acc+'00');
+      g.globalAlpha=1;g.fillStyle=rg;g.beginPath();g.arc(137,25,20,0,7);g.fill();g.fillStyle=P.spark;g.beginPath();g.arc(137,25,3.5,0,7);g.fill();g.restore()};
     const hab=shareHab?(logFilter==='all'?active().map(h=>h.plan.goalText).join('・'):(S.habits.find(h=>h.id===logFilter)||{plan:{}}).plan.goalText):'';
     g.textAlign='center';g.textBaseline='alphabetic';
     if(sq){const cx=W/2;
@@ -719,10 +729,6 @@ $('#v-plan').addEventListener('click',e=>{
 $('#v-plan').addEventListener('keydown',e=>{if(e.target.id==='ed-in'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-edsave]');b&&b.click()}});
 
 /* ---------- アプリアイコン（ホーム画面用） ---------- */
-function makeIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');g.fillStyle='#101C30';g.fillRect(0,0,180,180);
-  for(let i=0;i<5;i++){g.save();g.translate(90,90);g.rotate((i*72-86)*Math.PI/180);g.strokeStyle='#63C9FA';g.globalAlpha=.45+i*.1375;g.lineWidth=4+i*2.3;g.lineCap='round';g.beginPath();g.arc(0,0,57,0,59/57);g.stroke();g.restore()}
-  g.globalAlpha=.12;g.fillStyle='#A5E6FF';g.beginPath();g.arc(90,90,17,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(90,90,8,0,7);g.fill();
-  const u=c.toDataURL('image/png');$('#ati').href=u;$('#fav').href=u}catch(e){}}
 
 /* ---------- ログイン（メールに届く6桁コード＋招待コード） ---------- */
 let lg={step:'email',email:'',invite:'',err:'',busy:false,sentAt:0};
