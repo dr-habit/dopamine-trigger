@@ -205,6 +205,8 @@ function chipsHTML(attr,always){const k=ymd(today());const hs=active();if(hs.len
   return `<div class="chips" role="group" aria-label="習慣">${hs.map(h=>{const i=S.habits.indexOf(h);return `<button class="chip" data-${attr}="${i}" aria-pressed="${i===S.cur}">${hIcon(h)}${esc(h.plan.goalText)}${h.records[k]?'<span class="ck" aria-label="達成済み">✓</span>':''}</button>`}).join('')}</div>`}
 
 /* ---------- Welcome・初期設定 ---------- */
+// iPhone/iPadのブラウザで開いているとき（ホーム画面のアプリとはログインが別になる）
+function needHome(){return isIOS&&!standalone}
 function rWelcome(){
   $('#v-welcome').innerHTML=`<div class="top">${brand()}</div>
     ${logo('',false).replace('<svg class=""','<svg style="width:180px;height:180px;margin:24px auto 6px;display:block"')}
@@ -213,8 +215,11 @@ function rWelcome(){
     <div class="flowcard"><div><b>5秒タスク</b><span>小さく始める</span></div><i>→</i><div><b>すぐごほうび</b><span>達成を楽しむ</span></div><i>→</i><div><b>繰り返す</b><span>習慣を育てる</span></div></div>
     <p class="soft center">始めることを、習慣に。</p>
     <div class="stack" style="margin-top:auto;gap:14px">
-      <button class="btn" data-go="login">はじめる <span aria-hidden="true">→</span></button>
-      <p class="xs soft center" style="margin-top:-4px">すでに使っている方も、こちらからログインできます。</p>
+      ${needHome()?`<div class="card" style="gap:10px"><div class="en">FIRST STEP</div><b>先にホーム画面に追加してください</b>
+        <p class="xs soft">iPhoneでは、Safariとホーム画面のアプリでログインが別々になります。ホーム画面のTRIGGERからログインすれば、1回で済みます。</p>
+        <ol class="pl sm" style="margin:0"><li>Safariの ${ic('share')} 共有ボタンを押す（「…」の中にある場合もあります）</li><li>「ホーム画面に追加」→「追加」を押す</li><li>ホーム画面の <b>TRIGGER</b> を開いて「はじめる」</li></ol></div>
+      <button class="btn ghost sm" data-go="login">Safariのままはじめる</button>`:`<button class="btn" data-go="login">はじめる <span aria-hidden="true">→</span></button>
+      <p class="xs soft center" style="margin-top:-4px">すでに使っている方も、こちらからログインできます。</p>`}
       <div><div class="en">ABOUT THIS APP</div><p class="sm soft" style="margin-top:4px">${MED}</p></div>
     </div>`}
 const STEPS=['goal','first','reward','done'];
@@ -311,7 +316,9 @@ function rToday(opt){opt=opt||{};setTimeout(fitTask,0);(document.fonts&&document
     <div class="${sq}" ${dl(500)}>${multi?miniCals(cm,opt.fresh&&calOff===0):`<div class="card">${progressCard(h,cm,opt.fresh&&calOff===0)}</div>`}</div>
     <div class="${sq}" ${dl(750)}><p>5秒だけでも、今日は達成です。ここで終わっても大丈夫。</p><p class="soft">${firstMonth(h)?'最初の1か月は、無理のない範囲で。':'余裕があるときだけ。'}</p></div>
     ${monthHint(h)}
-    <div class="${sq}" ${dl(750)}><div class="trow" role="group" aria-label="タイマー（任意）">${[5,15,25].map(m=>`<button data-tm="${m}">${m} MIN</button>`).join('')}<button data-custom aria-pressed="${customOpen}">CUSTOM</button></div>
+    <div class="card tcard ${sq}" ${dl(750)}><div class="row" style="gap:12px;align-items:center"><span class="ticon" aria-hidden="true">${ic('clock')}</span><div><div class="en">FOCUS TIMER</div><b>もう少し続けるなら、タイマーで</b></div></div>
+      <p class="xs soft">時間を選ぶと、すぐにカウントが始まります（任意）。</p>
+      <div class="trow" role="group" aria-label="タイマー（任意）">${[5,15,25].map(m=>`<button data-tm="${m}" aria-label="${m}分のタイマーを始める"><span class="tn">${m}</span><span class="tu">分</span><span class="tp" aria-hidden="true">▶ スタート</span></button>`).join('')}<button data-custom aria-pressed="${customOpen}" aria-label="分数を自分で決める"><span class="tn" style="font-size:20px">${ic('pen')}</span><span class="tu">自由に</span><span class="tp" aria-hidden="true">分数を入力</span></button></div>
       ${customOpen?`<div class="row" style="margin-top:10px"><input class="inp" id="cm-in" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="1〜120" aria-label="分数（1〜120の整数）" style="flex:1"><span class="soft">分</span><button class="btn sm" id="cm-go">はじめる</button></div>${customErr?`<p class="err" style="margin-top:6px">${customErr}</p>`:''}`:''}
       ${todaySec(h)?`<p class="xs soft" style="margin-top:8px">今日の行動時間 ${jdurT(todaySec(h))}</p>`:''}</div>
     <div class="foot"><button data-memo aria-expanded="${memoOpen}">メモ（任意）${ic('down')}</button><button id="undo" style="justify-self:center">今日の記録を取り消す</button><button class="ul" data-go="share">シェア</button></div>
@@ -629,7 +636,7 @@ const CARDS=[
 function homeGuide(){return `<div class="hscreen" aria-label="ホーム画面での表示イメージ"><span class="ai">${ic('cal')}</span><span class="ai">${ic('music')}</span><span class="ai">${ic('clock')}</span>
     <span class="main">${logo('',true)}TRIGGER</span></div>
   <ul class="pl sm"><li>iPhone：Safariで開き、共有ボタン →「ホーム画面に追加」</li><li>Android：Chromeで開き、右上のメニュー →「ホーム画面に追加」</li></ul>
-  <p class="xs soft">ホーム画面には「TRIGGER」という名前で表示されます。アイコンから開いて、TAPを押すだけで記録できます。※この試作版はプレビュー表示のため、ホーム画面への追加は本番版から使えます。</p>`}
+  <p class="xs soft">ホーム画面には「TRIGGER」という名前で表示されます。アイコンから開いて、TAPを押すだけで記録できます。</p>`}
 function rPlan(){
   const h=H(),p=h.plan,hs=active(),arch=S.habits.filter(x=>x.archived);
   const fl=[[p.trigger||'きっかけ',!p.trigger],[p.task,0],['記録\n1 TAP',0],[p.reward||'ごほうび',!p.reward]];
@@ -673,7 +680,6 @@ function rPlan(){
       <div class="sw"><span>タップ時の音と振動</span><button class="offon" id="snd" role="switch" aria-checked="${S.prefs.sound}">${S.prefs.sound?'ON':'OFF'}</button></div>
       <p class="xs soft">振動は対応する端末だけです（iPhoneのホーム画面版では動かない場合があります）。毎日の通知は、今後の更新で追加します（ロック画面には習慣の内容を出しません）。</p>
       <details class="acc" style="padding:14px;background:transparent"><summary><b class="sm">ホーム画面に追加する方法</b>${ic('down')}</summary><div class="body">${homeGuide()}</div></details></div>
-    <div class="card"><div class="en">BONUS</div><b>30分 習慣設計相談（先着5名）</b><p class="sm soft">このプランを見ながら、5秒タスクとごほうびの設計を30分で一緒に整理します。申し込み方法はnote本文の特典欄をご覧ください。</p></div>
     <div class="card"><div class="en">ABOUT THIS APP</div><p class="sm soft">${MED}</p><p class="xs soft">監修：Dr.ハビット（精神科専門医）</p></div>
     <div class="card" id="account"><b>アカウントとデータ</b><p class="xs soft">記録はアカウントに保存されます。機種変更しても、同じメールアドレスでログインすれば引き継げます。電波がないときは端末に保存し、つながったときに送ります。</p>
       <p class="xs soft" id="syncst">${syncText()}</p>
@@ -721,7 +727,7 @@ function makeIcon(){try{const c=document.createElement('canvas');c.width=c.heigh
 /* ---------- ログイン（メールに届く6桁コード＋招待コード） ---------- */
 let lg={step:'email',email:'',invite:'',err:'',busy:false,sentAt:0};
 const hasData=()=>!!(S&&S.habits&&S.habits.length);
-const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function rLogin(){const v=$('#v-login'),back=`<button class="sqbtn" data-lg="back" aria-label="戻る">${ic('back')}</button>`;let h='';
   const err=lg.err?`<p class="err" role="alert">${esc(lg.err)}</p>`:'';
   if(lg.step==='email')h=`<div class="ttl"><div class="en">SIGN IN</div><h1>メールアドレスで<br>はじめる</h1></div>
