@@ -82,6 +82,18 @@ create table if not exists public.cheers (
 alter table public.cheers enable row level security;
 -- ポリシーなし＝関数経由のみ
 
+-- ---------------------------------------------------------------------
+-- 6. Dr.ハビットの「今日のひとこと」（著者がその日だけ書き換える）
+--    書かれていない日は、アプリに入っている日替わりの文言が出ます。
+--    読み書きは下の関数からだけ（テーブルを直接は触れない）
+-- ---------------------------------------------------------------------
+create table if not exists public.author_notes (
+  day        date primary key,
+  body       text not null check (char_length(body) between 1 and 120),
+  updated_at timestamptz not null default now()
+);
+alter table public.author_notes enable row level security;
+
 -- =====================================================================
 -- 関数
 -- =====================================================================
@@ -226,9 +238,31 @@ begin
   delete from auth.users where id = auth.uid();
 end $$;
 
+-- 今日のひとこと（著者が書いたもの。なければ null）
+create or replace function public.get_author_note() returns text
+language sql stable security definer set search_path = '' as $$
+  select body from public.author_notes where day = public.jst_today()
+$$;
+
+-- 今日のひとことを書く（著者だけ）。空欄なら削除して自動の文言に戻す
+create or replace function public.set_author_note(p_body text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare v text := trim(coalesce(p_body, ''));
+begin
+  if not exists (select 1 from public.profiles where id = auth.uid() and is_author) then
+    raise exception 'NOT_AUTHOR';
+  end if;
+  if v = '' then
+    delete from public.author_notes where day = public.jst_today();
+  else
+    insert into public.author_notes(day, body) values (public.jst_today(), left(v, 120))
+    on conflict (day) do update set body = excluded.body, updated_at = now();
+  end if;
+end $$;
+
 -- 実行権限：ログイン前に使えるのは招待コードの確認だけ
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.check_invite(text) to anon, authenticated;
 grant execute on function public.jst_today(), public.save_state(jsonb, bigint), public.sync_done_days(date[]),
   public.member_count(), public.get_ranking(date), public.get_feed(date), public.toggle_cheer(uuid, date),
-  public.my_cheers(date), public.delete_me() to authenticated;
+  public.my_cheers(date), public.delete_me(), public.get_author_note(), public.set_author_note(text) to authenticated;
