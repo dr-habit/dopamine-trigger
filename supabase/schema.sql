@@ -38,6 +38,8 @@ create policy "own profile read"   on public.profiles for select to authenticate
 create policy "own profile update" on public.profiles for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
 -- 著者フラグは本人が変えられないようにする
 revoke update on public.profiles from authenticated;
+-- 読み取り権限は明示的に付ける（行は上のポリシーで本人分だけに絞られる）
+grant  select on public.profiles to authenticated;
 grant  update (nickname, is_public, decl, decl_public, cheer_recv, updated_at) on public.profiles to authenticated;
 
 -- ---------------------------------------------------------------------
@@ -54,6 +56,8 @@ alter table public.user_state enable row level security;
 drop policy if exists "own state read" on public.user_state;
 create policy "own state read" on public.user_state for select to authenticated using (user_id = (select auth.uid()));
 -- 書き込みは save_state 関数経由のみ（同時編集の上書きを防ぐ）
+
+grant select on public.user_state to authenticated;
 
 -- ---------------------------------------------------------------------
 -- 4. 達成した日（ランキング・仲間の活動用。日付だけで中身は含まない）
