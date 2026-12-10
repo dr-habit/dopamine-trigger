@@ -39,7 +39,7 @@ body{margin:0;background:radial-gradient(120% 60% at 50% 0%,var(--bg2) 0%,var(--
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 .app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
-  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:14px calc(104px + env(safe-area-inset-bottom,0px))}
+  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:calc(14px + env(safe-area-inset-top,0px)) calc(104px + env(safe-area-inset-bottom,0px))}
 body.notabs .app{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{margin:0;font-weight:900;line-height:1.3;text-wrap:balance}
 h1{font-size:31px;letter-spacing:-.01em}h2{font-size:24px}h3{font-size:17px}
@@ -161,6 +161,12 @@ ul.pl,ol.pl{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6
 .trow .tu{font-size:13px;font-weight:700}
 .trow .tp{font-size:10px;color:var(--acc);font-weight:700;margin-top:2px}
 .tcard{gap:10px}
+.hg{font-size:15px;color:var(--soft);margin:6px 0 -4px;font-weight:700}
+.hlist{padding:4px 18px;gap:0}
+.hlist button{background:none;border:none;border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;color:var(--ink);cursor:pointer;width:100%}
+.hlist button:first-child{border-top:none}
+.hlist b{display:block;font-size:16px}.hlist .go{color:var(--acc);font-weight:900}
+.tip .ref{flex:none;font-size:11px;font-weight:800;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .ticon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);flex:none}
 .ticon svg{width:22px;height:22px}
 .trow button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
@@ -314,12 +320,13 @@ body.timing nav.tabs,body.notabs nav.tabs{display:none}
   <section class="stack" id="v-all" hidden></section>
   <section class="stack" id="v-hint" hidden></section>
   <section class="stack" id="v-plan" hidden></section>
+  <section class="stack" id="v-settings" hidden></section>
 </div>
 
 <div class="focus" id="focus" hidden role="dialog" aria-label="FOCUS SESSION"></div>
 <nav class="tabs" id="tabs" hidden><div class="in"></div></nav>
 
 <script src="vendor/supabase-2.119.2.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

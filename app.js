@@ -34,6 +34,8 @@ const IC={
  cup:'<path d="M5 9h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.3a2.5 2.5 0 0 1 0 5H16M4 21h14"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  pen:'<path d="M15.5 4.5l4 4L9 19H5v-4z"/>',
+ moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+ gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.3 2.8-.6.6 2.8 2.3 1.6-1.3 2.5 1.3 2.5-2.3 1.6-.6 2.8-2.8-.6L12 21.2l-1.6-2.3-2.8.6-.6-2.8-2.3-1.6 1.3-2.5-1.3-2.5 2.3-1.6.6-2.8 2.8.6z"/>',
  sun:'<circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>',
  down:'<path d="M6 9l6 6 6-6"/>',
  back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',
@@ -46,7 +48,7 @@ const IC={
  music:'<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
 };
 const ic=(n,c)=>`<svg class="ic ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
-const GIC={muscle:'muscle',study:'study',read:'book',food:'food',side:'side',other:'other'};
+const GIC={muscle:'muscle',study:'study',read:'book',food:'food',sleep:'moon',tidy:'home',journal:'pen',side:'side',other:'other'};
 const hIcon=h=>ic(GIC[h.plan.goal]||'other');
 
 /* ---------- GROWING PULSE ---------- */
@@ -71,12 +73,15 @@ const brand=()=>`<div class="brand">${logo("",true)}DOPAMINE TRIGGER</div>`;
 /* ---------- 文言・選択肢 ---------- */
 const MED='本アプリは、日常生活における習慣づくりを支援するものです。医療行為や精神疾患の診断・治療を目的としたものではありません。気分の落ち込みや意欲の低下が続き、日常生活に支障がある場合は、医療機関への相談をご検討ください。';
 const GOALS=[
- {id:'muscle',label:'筋トレ',ex:['腹筋を1回','スクワットを1回','ヨガマットを敷く']},
- {id:'study',label:'資格の勉強',ex:['参考書を開く','ペンを握る','問題を1問読む']},
- {id:'read',label:'読書',ex:['本を開く','本を手に取る','しおりを開く']},
- {id:'food',label:'食生活の改善',ex:['水を1杯飲む','野菜をひと口目に','お菓子を棚にしまう']},
- {id:'side',label:'副業',ex:['作業ファイルを開く','PCの電源を入れる','アイデアを1行メモ']},
- {id:'other',label:'その他',ex:[]}
+ {id:'muscle',label:'運動・筋トレ',ex:['腹筋を1回','スクワットを1回','ウェアに着替える','ヨガマットを敷く','靴をはいて外に出る']},
+ {id:'study',label:'勉強・資格',ex:['参考書を開く','問題を1問読む','英単語を1つ見る','ノートを開く','学習アプリを開く']},
+ {id:'read',label:'読書',ex:['本を開く','1行だけ読む','しおりのページを開く','本をカバンに入れる']},
+ {id:'food',label:'食生活',ex:['水を1杯飲む','野菜をひと口目に','お菓子を棚にしまう','白湯を用意する']},
+ {id:'sleep',label:'早寝・早起き',ex:['スマホを充電器に置く','寝室の照明を落とす','カーテンを開ける','起きたら伸びを1回']},
+ {id:'tidy',label:'片づけ・家事',ex:['物を1つ戻す','ゴミを1つ捨てる','机を1か所拭く','食器を1枚洗う']},
+ {id:'journal',label:'日記・メモ',ex:['日記アプリを開く','今日のひとことを書く','よかったことを1つ思い出す','手帳を開く']},
+ {id:'side',label:'副業・仕事',ex:['作業ファイルを開く','PCの電源を入れる','アイデアを1行メモ','やることを1つ書く']},
+ {id:'other',label:'その他',ex:['道具を手に取る','始める場所に立つ','最初の1つだけやる']}
 ];
 const TRIG=['帰宅してスマホを置いたら','朝、歯みがきをしたら','寝る前にベッドに入ったら','コーヒーを淹れたら'];
 const RCHIPS=[['好きな飲み物','コーヒーをひと口飲む'],['音楽','好きな曲を1曲聴く'],['香り','好きな香りをかぐ']];
@@ -119,13 +124,65 @@ const WEEKHINT=[
  ['きっかけ','毎日必ずする行動の直後に重ねると、思い出しやすくなります。']
 ];
 const PHASES=[['行動を小さくする','5秒で終わる最初の一歩を決めます。重く感じたら、もう一段小さくしてかまいません。'],['始めやすい環境','道具や場所を整えて、始めるまでの手間を減らします。'],['行動とごほうび','行動の直後に、記録や普段の楽しみを置きます。'],['無理なく積み重ねる','量より、始めた日を重ねます。最初の1か月は広げすぎないこと。'],['見直しながら続ける','止まったら、5秒タスクやきっかけを小さく直して、また始めます。']];
+// 逆引き早見表：困りごと → noteのテクニック（refはnoteの見出し番号）
+const SGROUPS=[['start','始めるとき'],['keep','続けるとき'],['reward','ごほうび'],['bad','悪習慣・誘惑'],['back','崩れたとき']];
 const SCENES=[
- {id:'start',q:'始められない',sub:'腰が重い、やる気が出ない',tips:[['5秒タスクをもっと小さく','5秒でも重いなら、まだ大きすぎるサイン。「腹筋1回」が重ければ「床に寝ころぶ」まで小さくして大丈夫です。'],['考える前に動く','やると決めたら、迷う前に5秒だけ。5秒で終わるタスクなら、言い訳を考える前に終わります。']]},
- {id:'tempt',q:'誘惑に負けた',sub:'スマホ・お菓子・物欲',tips:[['誘惑を合図に変える','「SNSを開きたくなったら、本を開く」のように、誘惑そのものを5秒タスクのきっかけにします。'],['手の届く距離を変える','スマホは別の部屋で充電、お菓子は見えない棚へ。意志ではなく環境で工夫します。']]},
- {id:'broken',q:'崩れてしまった',sub:'何日も空いて戻りづらい',tips:[['0か100かで考えない','空いた次の日は、5秒タスクだけに戻します。5秒できたら達成です。'],['戻る速さを大切に','空いた日数より、戻るまでの速さが大事です。再開する日は5秒タスクだけで十分です。']]},
- {id:'meaning',q:'意味を感じない',sub:'結果が出なくてやめたくなる',tips:[['結果より、行動を見る','体型や点数はすぐには変わりません。いま積み重なっているのは「始めた」という経験です。'],['積み重ねを眺める','きろくの累計日数やブロックを見返すと、続けてきた日が目に見えます。']]},
- {id:'too',q:'やりすぎてしまう',sub:'張り切って、反動で止まる',tips:[['最初の1か月は広げすぎない','余裕があっても、最初の1か月は5秒タスクと短いタイマーまでにしておきます。'],['小さく戻るのは負けではない','小さく戻れることが、長く続けられる人の条件です。']]},
- {id:'night',q:'夜スマホがやめられない',sub:'夜更かしして朝ギリギリ',tips:[['無意識の時間を置き換える','新しく時間を作らず、帰宅後にスマホを触る時間の5秒だけを置き換えます。'],['寝室にスマホを持ち込まない','充電場所を寝室の外にするだけで、夜の時間が少しずつ戻ってきます。']]}
+ {id:'start',g:'start',q:'始められない',sub:'腰が重い、やる気が出ない',tips:[
+  ['5秒ルール','2-1','5秒でも重いなら、まだ大きすぎるサインです。「腹筋1回」が重ければ「マットを敷く」まで小さくして大丈夫です。'],
+  ['0秒スタート','2-1','考え始めると、脳はやらない理由を探します。やると決めたら、考える前に体を動かします。'],
+  ['作業興奮','2-1','やる気は、動き始めたあとに出てきます。気分を待たずに、まず5秒だけ。']],act:'task'},
+ {id:'what',g:'start',q:'5秒タスクが決まらない',sub:'何から始めればいいかわからない',tips:[
+  ['ベビーステップ','2-1','目標を、時間の流れに沿って分けていき、いちばん最初の一手を見つけます。例：本を手に取る → 本を開く。'],
+  ['最低・標準・理想の3段階','4-2','5秒タスク（最低ライン）とは別に、余裕がある日のメニューも決めておくと迷いません。'],
+  ['60〜70点で始める','4-2','設計に時間をかけすぎないこと。修正はあとから何度でもできます。']],act:'task'},
+ {id:'forget',g:'keep',q:'忘れてしまう',sub:'気づいたら1日が終わっている',tips:[
+  ['ハビットスタッキング','2-2','毎日必ずする行動の直後にくっつけます。例：歯みがきをしたら、腹筋1回。'],
+  ['実行環境固定','2-2・4-3','道具を出しっぱなしにして、いつも同じ場所で。目に入れば思い出せます。'],
+  ['if-thenプランニング','2-2','「もし残業で遅くなったら、5秒タスクだけ」のように、例外の日の動きも先に決めておきます。']],act:'trigger'},
+ {id:'too',g:'keep',q:'やりすぎてしまう',sub:'張り切って、反動で止まる',tips:[
+  ['最初の1か月は理想メニューを封印','4-5','余裕があっても、最初の1か月は5秒タスク（多くて標準メニュー）まで。最低ラインで終わることに慣れる期間です。'],
+  ['最低ラインをぶらさない','2-1','できる日が増えても、毎日の基準は5秒のまま。基準を上げると、不調の日に止まりやすくなります。'],
+  ['ツァイガルニック効果','2-2','「もう少しやりたい」で終えると、次に始めやすくなります。']]},
+ {id:'meaning',g:'keep',q:'意味を感じない',sub:'結果が出なくてやめたくなる',tips:[
+  ['達成ログと可視化','2-3','結果はすぐには変わりません。きろくのカレンダーで、始めた日の積み重ねを眺めてみてください。'],
+  ['「〜な人」を目指す','2-4','「筋トレする」ではなく「自分との約束を守れる人になる」。行動の意味が変わります。'],
+  ['自己効力感','2-4','小さな「できた」の積み重ねが、「自分はできる」という感覚を育てます。']],act:'log'},
+ {id:'alone',g:'keep',q:'ひとりだと続かない',sub:'誰にも見られていないと甘くなる',tips:[
+  ['パブリック・コミットメント','2-2','家族や友人に宣言する、記録を公開するなど、外からの目線を少しだけ借ります。'],
+  ['他人を巻き込む','4-3','「今日もやりました」と一言報告するだけでも十分です。']],act:'all'},
+ {id:'noreward',g:'reward',q:'ごほうびが思いつかない',sub:'何を選べばいいかわからない',tips:[
+  ['まずは記録をごほうびに','4-4','5秒タスクのあとに1タップ。記録がうれしいなら、それで十分です。'],
+  ['普段の楽しみの順番を変える','4-4','新しく作らなくて大丈夫。コーヒーを淹れる → 本を開く → 飲む、のように順番を少し変えます。'],
+  ['ごほうびを選ぶ5つの条件','4-4','すぐにもらえる／手間なく毎日続けられる／次の行動を邪魔しない／後から困らない／本当に嬉しい。']],act:'reward'},
+ {id:'stopper',g:'reward',q:'ごほうびで止まってしまう',sub:'動画を見始めて、そのまま終わる',tips:[
+  ['次の行動を邪魔しないものを','2-3','動画やSNSのように時間を取る楽しみは、その日の行動が終わったあとに回します。'],
+  ['行動中の心地よさ','2-3','好きな音楽やお茶など、行動しながら楽しめるものを選ぶと続きにつながります。']],act:'reward'},
+ {id:'tempt',g:'bad',q:'誘惑に負けた',sub:'スマホ・お菓子・物欲',tips:[
+  ['トリガー遮断・摩擦を増やす','1-3','スマホは別の部屋で充電、お菓子は見えない棚へ。手に取るまでを面倒にします。'],
+  ['代替報酬を用意する','1-3','流されそうなときの、ほかの楽しみを3つ持っておきます。'],
+  ['完全禁止を避ける','1-3','いきなりゼロは難しいもの。回数を減らすところからで大丈夫です。']]},
+ {id:'night',g:'bad',q:'夜スマホがやめられない',sub:'夜更かしして朝ギリギリ',tips:[
+  ['無意識の時間を置き換える','導入','新しく時間を作らず、スマホを触る時間の5秒だけを置き換えます。'],
+  ['デジタルデトックス','3-2','寝室にスマホを持ち込まない。まずは10分だけ通知を切ってみます。'],
+  ['良質な睡眠','3-2','起きる時間を固定し、寝室を寝るためだけの場所にします。']]},
+ {id:'urge',g:'bad',q:'衝動が止まらない',sub:'不安になると、つい手が伸びる',tips:[
+  ['衝動のピークをやり過ごす','1-3','衝動は数分〜数十分でピークを過ぎます。「いま来ているな」と眺めて、5分だけ待ってみます。'],
+  ['逃避先を固定する','1-3','深呼吸を1回、水をひと口、窓を開ける。5秒でできる逃げ場所を決めておきます。'],
+  ['例外日を先に作る','1-3','「土曜の夜は自由」のように、上限つきの自由を先に決めておきます。']]},
+ {id:'broken',g:'back',q:'崩れてしまった',sub:'何日も空いて戻りづらい',tips:[
+  ['再開速度が最重要','3-3','大切なのは連続記録より、戻るまでの速さ。次の日は5秒タスクとごほうびだけに戻ります。'],
+  ['休んだ分は取り返さない','3-3・4-5','まとめて取り返そうとすると、また重くなります。今日の5秒だけで達成です。'],
+  ['3日以上空いたら見直す','4-5','「何がきっかけで止まった？」と振り返り、5秒タスクを小さくするか、時間や場所を変えます。']],act:'task'},
+ {id:'blame',g:'back',q:'自分を責めてしまう',sub:'また続かなかった、と落ち込む',tips:[
+  ['0か100思考を捨てる','3-3','「何％できたか」で考えます。できなかった1日で、積み重ねはゼロになりません。'],
+  ['自分を責めない','3-3','親友が同じ状況なら、何と声をかけますか。最後は「また次の一歩から」で終えます。']]},
+ {id:'compare',g:'back',q:'人と比べてしまう',sub:'周りはすぐ結果を出している',tips:[
+  ['比較ではなく観察','3-3','「自分はダメ」ではなく「今日は睡眠不足だった」と、事実だけを見ます。原因が見えれば、対策を考えられます。'],
+  ['昨日の自分と比べる','2-4','1か月前にはできなかったことが、いまは当たり前になっていないか、カレンダーで確かめてみてください。']],act:'log'},
+ {id:'tired',g:'back',q:'疲れている・気分が落ちている',sub:'何もする気になれない',tips:[
+  ['5秒タスクだけで達成','4-5','疲れている日は、5秒だけで満点です。もう一段小さくしてもかまいません。'],
+  ['生活の土台を整える','3-2','睡眠・朝日・少しの運動・書き出す・脳を休ませる。どれか1つからで十分です。'],
+  ['休むことを優先する','3-1','眠れない、食べられない、起き上がるのもつらい状態が続くときは、習慣づくりより休養を優先し、医療機関に相談してください。']]}
 ];
 // みんな（試作版の見本データ）
 const MATES=[
@@ -197,15 +254,15 @@ let AC;function chime(){if(!S||!S.prefs.sound)return;try{AC=AC||new (window.Audi
 const buzz=p=>{try{S.prefs.sound&&navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- 画面切り替え ---------- */
-const VIEWS=['welcome','login','loading','ob','today','log','share','all','hint','plan'];
+const VIEWS=['welcome','login','loading','ob','today','log','share','all','hint','plan','settings'];let curView='today',backView='today';
 const TABS=[['today','home','きょう'],['log','chart','きろく'],['all','people','みんな'],['hint','bulb','ヒント'],['plan','map','プラン']];
 $('#tabs .in').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}">${ic(t[1])}${t[2]}</button>`).join('');
-function show(v){
+function show(v){if(v==='settings'&&curView!=='settings')backView=curView;curView=v;
   VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
-  const tabbed=['today','log','all','hint','plan'].includes(v);
+  const tabbed=['today','log','all','hint','plan','settings'].includes(v);
   $('#tabs').hidden=!tabbed;document.body.classList.toggle('notabs',!tabbed);
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===v?'page':'false'));
-  ({welcome:rWelcome,login:rLogin,loading:rLoading,ob:rOb,today:()=>rToday(),log:rLog,share:rShare,all:rAll,hint:rHint,plan:rPlan})[v]();
+  ({welcome:rWelcome,login:rLogin,loading:rLoading,ob:rOb,today:()=>rToday(),log:rLog,share:rShare,all:rAll,hint:rHint,plan:rPlan,settings:rSettings})[v]();
   window.scrollTo(0,0);
 }
 function chipsHTML(attr,always){const k=ymd(today());const hs=active();if(hs.length<2&&!always)return'';
@@ -289,7 +346,7 @@ function obNext(){
   obStep++;rOb();window.scrollTo(0,0)}
 
 /* ---------- きょう ---------- */
-const gear=`<button class="sqbtn" data-go="settings" aria-label="設定">${ic('sun')}</button>`;
+const gear=`<button class="sqbtn" data-go="settings" aria-label="設定">${ic('gear')}</button>`;
 function fitTask(){const el=document.querySelector('#ring .core .task');if(!el)return;const core=el.parentElement,cs=getComputedStyle(core),avail=core.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+parseFloat(cs.paddingLeft)*0.8;
   el.style.whiteSpace='nowrap';el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const min=17;
   while(el.scrollWidth>avail&&fs>min){fs=Math.max(min,Math.floor(fs-1));el.style.fontSize=fs+'px'}
@@ -627,11 +684,14 @@ $('#v-all').addEventListener('change',e=>{const id=e.target.id;
 
 /* ---------- ヒント ---------- */
 function rHint(){const b=$('#v-hint'),p=H().plan;
-  if(!hintScene){b.innerHTML=`<div class="top">${brand()}</div><div class="ttl"><div class="en">HINT</div><h1>困ったときのヒント</h1></div><p class="soft">いまの状況に近いものを選んでください。<span class="xs">（文面は仮）</span></p>`+
-    SCENES.map(s=>`<button class="card" data-sc="${s.id}" style="cursor:pointer;text-align:left;flex-direction:row;justify-content:space-between;align-items:center;color:var(--ink)"><span><b style="display:block;font-size:17px">${s.q}</b><span class="sm soft">${s.sub}</span></span><span style="color:var(--acc);font-weight:900">→</span></button>`).join('');return}
+  if(!hintScene){b.innerHTML=`<div class="top">${brand()}${gear}</div><div class="ttl"><div class="en">QUICK GUIDE</div><h1>逆引き早見表</h1></div><p class="soft">いまの困りごとから、noteで紹介したテクニックを探せます。</p>`+
+    SGROUPS.map(([g,gl])=>`<h3 class="hg">${gl}</h3><div class="card hlist">${SCENES.filter(s=>s.g===g).map(s=>`<button data-sc="${s.id}"><span><b>${s.q}</b><span class="sm soft">${s.sub}</span></span><span class="go" aria-hidden="true">→</span></button>`).join('')}</div>`).join('')+
+    `<p class="xs soft">番号は、noteの見出し番号です。</p>`;return}
   const s=SCENES.find(x=>x.id===hintScene);
-  b.innerHTML=`<div class="top"><button class="sqbtn" data-sc="" aria-label="一覧に戻る">${ic('back')}</button>${brand()}</div><div class="ttl"><div class="en">HINT</div><h1>${s.q}とき</h1></div>`+s.tips.map(t=>`<div class="card"><b style="font-size:17px">${t[0]}</b><p class="soft">${t[1]}</p></div>`).join('')+
-   `<div class="card"><div class="en">YOUR 5-SECOND TASK</div><b style="font-size:19px">${p.trigger?esc(p.trigger)+'、':''}${esc(p.task)}</b><button class="btn ghost" data-go="edit-task">5秒タスクを見直す</button></div>`}
+  const ACT={task:['5秒タスクを見直す','edit-task'],trigger:['きっかけを決める','edit-trigger'],reward:['ごほうびを見直す','edit-reward'],log:['きろくを見る','tab-log'],all:['公開設定を見る','tab-all']}[s.act];
+  b.innerHTML=`<div class="top"><button class="sqbtn" data-sc="" aria-label="一覧に戻る">${ic('back')}</button>${brand()}</div><div class="ttl"><div class="en">QUICK GUIDE</div><h1>${s.q}とき</h1></div>`+
+   s.tips.map(t=>`<div class="card tip"><div class="between" style="flex-direction:row;align-items:baseline;gap:10px"><b style="font-size:17px">${t[0]}</b><span class="ref">note ${t[1]}</span></div><p class="soft">${t[2]}</p></div>`).join('')+
+   `<div class="card"><div class="en">YOUR 5-SECOND TASK</div><b style="font-size:19px">${p.trigger?esc(p.trigger)+'、':''}${esc(p.task)}</b>${ACT?`<button class="btn ghost" data-go="${ACT[1]}">${ACT[0]}</button>`:''}</div>`}
 $('#v-hint').addEventListener('click',e=>{const s=e.target.closest('[data-sc]');if(!s)return;hintScene=s.dataset.sc||null;rHint();window.scrollTo(0,0)});
 
 /* ---------- プラン ---------- */
@@ -681,11 +741,14 @@ function rPlan(){
         <b class="sm">ごほうびを選ぶ5つの条件</b><ul class="pl">${RCOND.map(c=>`<li>${c}</li>`).join('')}</ul>
         <p class="sm soft">スマホや動画のように、そのまま次の行動を止めてしまう楽しみは、その日の行動が終わったあとに回しましょう。</p>
         <p class="sm">ごほうびは、行動に慣れるまでの「補助輪」のようなものです。ごほうびがなくても始められる日が増えてきたら、少しずつ減らしてかまいません。ただし、減らすことはゴールではありません。楽しく続いているなら、そのままで大丈夫です。</p></div></details></div>`;
-  $('#v-plan').innerHTML=`<div class="top">${brand()}</div><div class="ttl"><div class="en">MY ROADMAP</div><h1>自分だけの習慣設計</h1></div>
+  $('#v-plan').innerHTML=`<div class="top">${brand()}${gear}</div><div class="ttl"><div class="en">MY ROADMAP</div><h1>自分だけの習慣設計</h1></div>
     <div class="between" style="align-items:center">${chipsHTML('phab',true)}${hs.length<3?`<button class="btn ghost sm" data-go="add" style="flex:none">＋ 習慣を追加</button>`:''}</div>
     <div class="seg" role="tablist"><button role="tab" data-ptab="design" aria-selected="${planTab==='design'}">習慣の設計</button><button role="tab" data-ptab="guide" aria-selected="${planTab==='guide'}">進め方のガイド</button></div>
-    ${planTab==='design'?design:guide}
-    <div class="card" id="settings"><div class="en">SETTINGS</div><b style="font-size:18px">設定</b>
+    ${planTab==='design'?design:guide}`;
+}
+function rSettings(){
+  $('#v-settings').innerHTML=`<div class="top"><button class="sqbtn" data-go="back" aria-label="戻る">${ic('back')}</button>${brand()}</div><div class="ttl"><div class="en">SETTINGS</div><h1>アプリの設定</h1></div>
+    <div class="card" id="settings"><b style="font-size:18px">表示と音</b>
       <div class="stack" style="gap:8px"><span class="sm soft">テーマ</span><div class="seg"><button data-thm="auto" aria-selected="${S.prefs.theme==='auto'}">端末に合わせる</button><button data-thm="dark" aria-selected="${S.prefs.theme==='dark'}">ダーク</button><button data-thm="light" aria-selected="${S.prefs.theme==='light'}">ライト</button></div></div>
       <div class="sw"><span>タップ時の音と振動</span><button class="offon" id="snd" role="switch" aria-checked="${S.prefs.sound}">${S.prefs.sound?'ON':'OFF'}</button></div>
       <p class="xs soft">振動は対応する端末だけです（iPhoneのホーム画面版では動かない場合があります）。毎日の通知は、今後の更新で追加します（ロック画面には習慣の内容を出しません）。</p>
@@ -694,13 +757,12 @@ function rPlan(){
     <div class="card" id="account"><b>アカウントとデータ</b><p class="xs soft">記録はアカウントに保存されます。機種変更しても、同じメールアドレスでログインすれば引き継げます。電波がないときは端末に保存し、つながったときに送ります。</p>
       <p class="xs soft" id="syncst">${syncText()}</p>
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-acct="logout">ログアウト</button></div>
-      <div id="reset">${resetHTML()}</div></div>`;
-}
+      <div id="reset">${resetHTML()}</div></div>`}
 function resetHTML(){if(demo)return '<button class="btn quiet" data-rs="demo">見本を閉じる</button>';
   if(confirmKey==='leave')return `<p class="sm">アカウントと、すべての習慣・記録・公開設定が削除されます。元に戻せません。</p><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-rs="no">やめる</button><button class="btn sm" data-acct="delete">退会する</button></div>`;
   return confirmKey==='reset'?`<p class="sm">すべての習慣と記録が消えます。元に戻せません。</p><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-rs="no">やめる</button><button class="btn sm" data-rs="yes">消す</button></div>`:'<button class="btn quiet" data-rs="ask">記録をすべて消して最初から</button><button class="btn quiet" data-rs="leave">退会する</button>'}
-$('#v-plan').addEventListener('click',e=>{
-  const h=H(),p=h.plan,q=s=>e.target.closest(s);let x;
+function planClick(e){
+  const h=H(),p=h.plan,q=s=>e.target.closest(s);let x;const rr=()=>curView==='settings'?rSettings():rPlan();
   if(x=q('[data-ptab]')){planTab=x.dataset.ptab;editKey=null;rPlan();return}
   if(x=q('[data-phab]')){S.cur=+x.dataset.phab;editKey=null;save();rPlan();return}
   if(x=q('[data-edit]')){editKey=x.dataset.edit;rPlan();const i=$('#ed-in');i&&i.focus();return}
@@ -716,8 +778,8 @@ $('#v-plan').addEventListener('click',e=>{
   if(x=q('[data-arch]')){const cur=S.habits[S.cur];S.habits[+x.dataset.arch].archived=true;if(cur.archived)S.cur=S.habits.findIndex(y=>!y.archived);save();toast('アーカイブしました。記録は残っています');rPlan();return}
   if(x=q('[data-unarch]')){if(active().length>=3){toast('習慣は3つまでです');return}S.habits[+x.dataset.unarch].archived=false;save();rPlan();return}
   if(x=q('[data-del]')){const i=+x.dataset.del;if(x.dataset.sure){const cur=S.habits[S.cur];S.habits.splice(i,1);S.cur=Math.max(0,S.habits.indexOf(cur));if(S.habits[S.cur].archived)S.cur=S.habits.findIndex(y=>!y.archived);confirmKey=null;save();toast('削除しました');rPlan()}else{confirmKey='del'+i;rPlan()}return}
-  if(x=q("button[data-thm]")){S.prefs.theme=x.dataset.thm;save();applyTheme();rPlan();return}
-  if(q('#snd')){S.prefs.sound=!S.prefs.sound;save();if(S.prefs.sound)chime();rPlan();return}
+  if(x=q("button[data-thm]")){S.prefs.theme=x.dataset.thm;save();applyTheme();rr();return}
+  if(q('#snd')){S.prefs.sound=!S.prefs.sound;save();if(S.prefs.sound)chime();rr();return}
   if(x=q('[data-rs]')){const a=x.dataset.rs;
     if(a==='demo'){demo=false;S=load();applyTheme();show(S?'today':'welcome');return}
     if(a==='leave'){confirmKey='leave';$('#reset').innerHTML=resetHTML();return}
@@ -725,7 +787,8 @@ $('#v-plan').addEventListener('click',e=>{
     if(a==='no'){confirmKey=null;$('#reset').innerHTML=resetHTML();return}
     if(a==='yes'){const pr=S.prefs;S=fix({habits:[],cur:0,prefs:pr});timerClear();save();confirmKey=null;toast('すべての記録を消しました');startOb('new')}}
   if(x=q('[data-acct]')){const a=x.dataset.acct;if(a==='logout')logout();if(a==='delete')deleteAccount();return}
-});
+}
+$('#v-plan').addEventListener('click',planClick);$('#v-settings').addEventListener('click',planClick);
 $('#v-plan').addEventListener('keydown',e=>{if(e.target.id==='ed-in'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-edsave]');b&&b.click()}});
 
 /* ---------- アプリアイコン（ホーム画面用） ---------- */
@@ -862,7 +925,12 @@ document.addEventListener('click',e=>{
     if(v==='add')startOb('add');
     if(v==='share'){shareText=null;show('share')}
     if(v==='edit-task'){planTab='design';editKey='task';show('plan')}
-    if(v==='settings'){show('plan');setTimeout(()=>$('#settings').scrollIntoView({behavior:'smooth'}),60)}
+    if(v==='edit-trigger'){planTab='design';editKey='trigger';show('plan')}
+    if(v==='edit-reward'){planTab='design';editKey='reward';show('plan')}
+    if(v==='tab-log')show('log');
+    if(v==='tab-all'){allTab='pub';show('all')}
+    if(v==='settings')show('settings');
+    if(v==='back')show(backView||'today');
     return}
   const t=e.target.closest('[data-tab]');if(t){if(t.dataset.tab==='hint')hintScene=null;if(t.dataset.tab==='plan')editKey=null;show(t.dataset.tab)}
 });
