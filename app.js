@@ -73,15 +73,15 @@ const brand=()=>`<div class="brand">${logo("",true)}DOPAMINE TRIGGER</div>`;
 /* ---------- 文言・選択肢 ---------- */
 const MED='本アプリは、日常生活における習慣づくりを支援するものです。医療行為や精神疾患の診断・治療を目的としたものではありません。気分の落ち込みや意欲の低下が続き、日常生活に支障がある場合は、医療機関への相談をご検討ください。';
 const GOALS=[
- {id:'muscle',label:'運動・筋トレ',ex:['腹筋を1回','スクワットを1回','ウェアに着替える','ヨガマットを敷く','靴をはいて外に出る']},
- {id:'study',label:'勉強・資格',ex:['参考書を開く','問題を1問読む','英単語を1つ見る','ノートを開く','学習アプリを開く']},
- {id:'read',label:'読書',ex:['本を開く','1行だけ読む','しおりのページを開く','本をカバンに入れる']},
- {id:'food',label:'食生活',ex:['水を1杯飲む','野菜をひと口目に','お菓子を棚にしまう','白湯を用意する']},
- {id:'sleep',label:'早寝・早起き',ex:['スマホを充電器に置く','寝室の照明を落とす','カーテンを開ける','起きたら伸びを1回']},
- {id:'tidy',label:'片づけ・家事',ex:['物を1つ戻す','ゴミを1つ捨てる','机を1か所拭く','食器を1枚洗う']},
- {id:'journal',label:'日記・メモ',ex:['日記アプリを開く','今日のひとことを書く','よかったことを1つ思い出す','手帳を開く']},
- {id:'side',label:'副業・仕事',ex:['作業ファイルを開く','PCの電源を入れる','アイデアを1行メモ','やることを1つ書く']},
- {id:'other',label:'その他',ex:['道具を手に取る','始める場所に立つ','最初の1つだけやる']}
+ {id:'muscle',label:'運動・筋トレ',ex:['腹筋を1回','スクワットを1回','腕立てを1回','ウェアに着替える','ヨガマットを敷く','ストレッチを1つ','靴をはいて外に出る','つま先立ちを1回']},
+ {id:'study',label:'勉強・資格',ex:['参考書を開く','問題を1問読む','英単語を1つ見る','ノートを開く','ペンを握る','学習アプリを開く','机に座る','教材をカバンから出す']},
+ {id:'read',label:'読書',ex:['本を開く','1行だけ読む','本を手に取る','しおりのページを開く','本をカバンに入れる','電子書籍アプリを開く','枕元に本を置く']},
+ {id:'food',label:'食生活',ex:['水を1杯飲む','野菜をひと口目に','お菓子を棚にしまう','白湯を用意する','ひと口ごとに箸を置く','食べたものを1行メモ','果物を目の届く所に置く']},
+ {id:'sleep',label:'早寝・早起き',ex:['スマホを充電器に置く','寝室の照明を落とす','アラームを1つセット','カーテンを開ける','起きたら伸びを1回','布団の上で体を起こす','窓を開けて外の空気を吸う']},
+ {id:'tidy',label:'片づけ・家事',ex:['物を1つ戻す','ゴミを1つ捨てる','机を1か所拭く','食器を1枚洗う','服を1枚たたむ','洗濯機のふたを開ける','郵便物を1通開ける']},
+ {id:'journal',label:'日記・メモ',ex:['日記アプリを開く','日付だけ書く','今日のひとことを書く','よかったことを1つ書く','手帳を開く','明日やることを1つ書く','今の気分を1語で書く']},
+ {id:'side',label:'副業・仕事',ex:['作業ファイルを開く','PCの電源を入れる','アイデアを1行メモ','やることを1つ書く','タイマーをセットする','作業用の音楽を流す','メールを1通だけ開く']},
+ {id:'other',label:'その他',ex:['道具を手に取る','始める場所に立つ','アプリを開く','最初の1つだけやる','準備を1つだけする']}
 ];
 const TRIG=['帰宅してスマホを置いたら','朝、歯みがきをしたら','寝る前にベッドに入ったら','コーヒーを淹れたら'];
 const RCHIPS=[['好きな飲み物','コーヒーをひと口飲む'],['音楽','好きな曲を1曲聴く'],['香り','好きな香りをかぐ']];
@@ -299,8 +299,8 @@ function rOb(){
   if(st==='goal')h=`<div class="ttl"><div class="en">YOUR GOAL</div><h1>どんな習慣を育てたい？</h1></div><p class="soft">まずは、育てたい習慣をひとつ選びます。</p>
     <div class="goals">${GOALS.map(g=>{const on=draft.goal===g.id;return `<button class="goal" data-goal="${g.id}" aria-pressed="${on}">${ic(g.id==='other'?'plus':GIC[g.id])}<span>${g.label}${on?'　✓':''}</span></button>`}).join('')}</div>
     ${draft.goal==='other'?`<input class="inp" type="text" data-in="goalText" maxlength="20" value="${esc(GOALS.some(g=>g.label===draft.goalText)?'':draft.goalText)}" placeholder="例：英語の勉強" aria-label="育てたい習慣（自由入力）">`:''}`;
-  if(st==='first')h=`<div class="ttl"><div class="en">YOUR FIRST MOVE</div><h1>最初の一歩を、小さく。</h1></div><p class="soft">${esc(draft.goalText||'習慣')}を始めるための、5秒でできる行動を選びましょう。</p>
-    <div class="card"><b>5秒タスク</b><input class="inp" type="text" data-in="task" maxlength="30" value="${esc(draft.task)}" placeholder="例：本を開く" aria-label="5秒タスク">
+  if(st==='first')h=`<div class="ttl"><div class="en">YOUR FIRST MOVE</div><h1>最初の一歩を、小さく。</h1></div><p class="soft">${esc(draft.goalText||'習慣')}を始めるための、5秒でできる行動を選びましょう。下の例から選ぶか、自分で書いてもかまいません。</p>
+    <div class="card"><b>5秒タスク</b><input class="inp" type="text" data-in="task" maxlength="30" value="${esc(draft.task)}" placeholder="自分で書く（例：〇〇を1回）" aria-label="5秒タスク">
       ${G.ex.length?`<div class="opts">${G.ex.map(a=>`<button class="opt" data-task="${esc(a)}" aria-pressed="${draft.task===a}">${esc(a)}</button>`).join('')}</div>`:''}</div>
     <details class="acc" ${draft.trigger?'open':''}><summary><span><b style="display:block;font-size:16px">行動のきっかけ（任意）</b><span class="sm soft">いつ、何のあとに始める？</span></span>${ic('down')}</summary>
       <div class="body"><input class="inp" type="text" data-in="trigger" maxlength="30" value="${esc(draft.trigger)}" placeholder="例：コーヒーを淹れたら" aria-label="行動のきっかけ">
