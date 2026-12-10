@@ -186,7 +186,7 @@ ul.pl,ol.pl{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6
 .monthnav.big b{font-size:28px}
 .monthnav button{background:none;border:none;color:var(--ink);font-size:22px;cursor:pointer;padding:0;line-height:1}
 .monthnav button:disabled{opacity:.25;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;text-align:center}
 .cal .w{font-size:13px;color:var(--soft);font-weight:500;padding:2px 0}
 .cal .c{position:relative;height:42px;border-radius:9px;display:grid;place-items:center;font-family:var(--num);font-weight:600;font-size:16px;color:var(--soft);background:var(--cell);border:1.5px solid transparent;padding:0}
 .cal .c.x{background:color-mix(in srgb,var(--acc) 30%,var(--cell));color:var(--acc);font-weight:900}
@@ -199,12 +199,12 @@ ul.pl,ol.pl{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6
 .cal button.c{cursor:pointer}
 .cal .c.pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
-.cal.sm{gap:4px}.cal.sm .w{font-size:11px}
-.cal.sm .c{height:30px;font-size:12.5px;border-radius:7px}
+.cal.sm{gap:4px 3px}.cal.sm .w{font-size:11px}
+.cal.sm .c{height:30px;font-size:12px;border-radius:7px;letter-spacing:-.02em}
 .cal.sm .c.x::after{display:none}
 .cal.xs{gap:2px}.cal.xs .c{height:9px;font-size:0;border-radius:2px;border-width:0}.cal.xs .c.x::after{display:none}.cal.xs .c.t{outline:1px solid var(--acc)}
 .minis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:var(--s1);border:1.5px solid var(--line);border-radius:22px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;text-align:left;color:var(--ink)}
+.mini{background:var(--s1);border:1.5px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;text-align:left;color:var(--ink)}
 .mini[aria-pressed="true"]{border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
 .mini .nm{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
 .mini .ic{width:26px;height:26px}
