@@ -255,8 +255,8 @@ const buzz=p=>{try{S.prefs.sound&&navigator.vibrate&&navigator.vibrate(p)}catch(
 
 /* ---------- 画面切り替え ---------- */
 const VIEWS=['welcome','login','loading','ob','today','log','share','all','hint','plan','settings'];let curView='today',backView='today';
-const TABS=[['today','home','きょう'],['log','chart','きろく'],['all','people','みんな'],['hint','bulb','ヒント'],['plan','map','プラン']];
-$('#tabs .in').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}">${ic(t[1])}${t[2]}</button>`).join('');
+const TABS=[['today','home','TODAY','きょう'],['log','chart','LOG','きろく'],['all','people','TEAM','みんな'],['hint','bulb','GUIDE','逆引き早見表'],['plan','map','PLAN','プラン']];
+$('#tabs .in').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" aria-label="${t[3]}">${ic(t[1])}<span aria-hidden="true">${t[2]}</span></button>`).join('');
 function show(v){if(v==='settings'&&curView!=='settings')backView=curView;curView=v;
   VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
   const tabbed=['today','log','all','hint','plan','settings'].includes(v);
