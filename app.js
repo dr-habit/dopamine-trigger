@@ -449,8 +449,8 @@ function wordHTML(){const own=AN.day===ymd(today())&&AN.body,isA=PRO&&PRO.is_aut
     <div class="row"><button class="btn ghost sm" data-an="cancel" style="flex:1">やめる</button><button class="btn sm" data-an="save" style="flex:1" ${AN.busy?'disabled':''}>保存</button></div></div>`;
   return `<div class="word"><p class="by">Dr.ハビットのひとこと</p><p class="txt">${esc(own||dailyWord())}</p>${isA?`<button class="link" data-an="edit" style="align-self:flex-start">${own?'今日のひとことを書き換える':'今日のひとことを書く'}</button>`:''}</div>`}
 async function loadAuthorNote(){if(!sb||!USER)return;const d=ymd(today());if((AN.day===d&&AN.loaded)||AN.loading)return;AN.loading=true;
-  const {data,error}=await sb.rpc('get_author_note');AN.loading=false;if(error)return;AN={day:d,body:data||'',busy:false,loaded:true,loading:false};
-  if(curView==='today'&&!$('#v-today').hidden)rToday()}
+  const {data,error}=await sb.rpc('get_author_note');AN.loading=false;if(error)return;const changed=(data||'')!==AN.body;AN={day:d,body:data||'',busy:false,loaded:true,loading:false};
+  if(changed&&curView==='today'&&!$('#v-today').hidden)rToday()}
 function rToday(opt){opt=opt||{};loadAuthorNote();setTimeout(fitTask,0);(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitTask);
   const h=H(),p=h.plan,t=today(),k=ymd(t),rec=h.records[k],v=$('#v-today');
   const demoBar=demo?`<div class="card tight between"><span class="sm soft">見本のデータを表示中</span><button class="link" data-go="leave-demo">自分の習慣をつくる →</button></div>`:'';
@@ -479,6 +479,7 @@ function rToday(opt){opt=opt||{};loadAuthorNote();setTimeout(fitTask,0);(documen
     <div class="${sq}" ${dl(500)}>${multi?miniCals(cm,opt.fresh&&calOff===0):`<div class="card">${progressCard(h,cm,opt.fresh&&calOff===0)}</div>`}</div>
     <div class="${sq}" ${dl(750)}><p>5秒だけでも、今日は達成です。ここで終わっても大丈夫。</p><p class="soft">${firstMonth(h)?'最初の1か月は、無理のない範囲で。':'余裕があるときだけ。'}</p></div>
     ${monthHint(h)}
+    <div class="${sq}" ${dl(750)}>${wordHTML()}</div>
     <div class="card tcard ${sq}" ${dl(750)}><div class="row" style="gap:12px;align-items:center"><span class="ticon" aria-hidden="true">${ic('clock')}</span><div><div class="en">FOCUS TIMER</div><b>もう少し続けるなら、タイマーで</b></div></div>
       <p class="xs soft">時間を選ぶと、すぐにカウントが始まります（任意）。</p>
       <div class="trow" role="group" aria-label="タイマー（任意）">${[5,15,25].map(m=>`<button data-tm="${m}" aria-label="${m}分のタイマーを始める"><span class="tn">${m}</span><span class="tu">分</span><span class="tp" aria-hidden="true">▶ スタート</span></button>`).join('')}<button data-custom aria-pressed="${customOpen}" aria-label="分数を自分で決める"><span class="tn" style="font-size:20px">${ic('pen')}</span><span class="tu">自由に</span><span class="tp" aria-hidden="true">分数を入力</span></button></div>
