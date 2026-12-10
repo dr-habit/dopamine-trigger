@@ -189,9 +189,10 @@ ul.pl,ol.pl{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;text-align:center}
 .cal .w{font-size:13px;color:var(--soft);font-weight:500;padding:2px 0}
 .cal .c{position:relative;aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-family:var(--num);font-weight:600;font-size:16px;color:var(--soft);background:var(--cell);border:1.5px solid transparent;padding:0}
-.cal .c.x{background:color-mix(in srgb,var(--acc) 30%,var(--cell));color:var(--acc);font-weight:900}
-.cal .c.x::after{content:"✓";position:absolute;top:2px;right:4px;font-size:9px;line-height:1;font-weight:700;color:var(--glow)}
+.cal .c.x{background:var(--acc);color:color-mix(in srgb,var(--acc-ink) 38%,var(--acc));font-weight:800}
+.cal .c.x::after{content:"";position:absolute;left:50%;top:46%;width:44%;height:22%;border-left:3px solid var(--acc-ink);border-bottom:3px solid var(--acc-ink);transform:translate(-50%,-50%) rotate(-45deg);border-radius:1px}
 .cal .c.t{border-color:var(--acc)}
+.cal .c.x.t{border-color:var(--ink)}
 .cal .c.f{opacity:.55}
 .cal .c.pre{background:transparent;opacity:.5}
 .cal .c.e{background:transparent}
@@ -201,7 +202,7 @@ ul.pl,ol.pl{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6
 @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .cal.sm{gap:4px 3px}.cal.sm .w{font-size:11px}
 .cal.sm .c{height:auto;aspect-ratio:1;font-size:11.5px;border-radius:6px;letter-spacing:-.03em}
-.cal.sm .c.x::after{display:none}
+.cal.sm .c.x::after{border-width:0 0 2px 2px}
 .cal.xs{gap:2px}.cal.xs .c{height:9px;font-size:0;border-radius:2px;border-width:0}.cal.xs .c.x::after{display:none}.cal.xs .c.t{outline:1px solid var(--acc)}
 .minis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mini{background:var(--s1);border:1.5px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;text-align:left;color:var(--ink)}
